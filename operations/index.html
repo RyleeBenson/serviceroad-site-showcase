@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Operations for oilfield service companies · Service Road</title>
+<meta name="description" content="Replace the spreadsheet everyone has to keep updated. Dispatch board, jobs, crew, yard inventory, company cards, morning reports, protected email and ask-anything AI, built around how your company already works.">
+<meta name="theme-color" content="#07080A">
+<meta property="og:title" content="Your whole operation. One screen everyone can read.">
+<meta property="og:description" content="Dispatch, jobs, crew, yard, cards and reports for oilfield service companies, built by Service Road in Alberta.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../styles.css?v=10"><link rel="stylesheet" href="ops.css?v=3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Cg transform='translate(5 5) scale(.84375)'%3E%3Cpath d='M32 2.5C32 2.5 10.5 29.5 10.5 42.2 10.5 54 20.1 62.5 32 62.5S53.5 54 53.5 42.2C53.5 29.5 32 2.5 32 2.5Z' fill='%23B8743F'/%3E%3Crect x='28.6' y='15.5' width='6.8' height='4.4' rx='.8' fill='%230A0A0B'/%3E%3Cg fill='none' stroke='%230A0A0B' stroke-linecap='round'%3E%3Cpath d='M22.6 66 30.4 19.6M41.4 66 33.6 19.6' stroke-width='4.4'/%3E%3Cpath d='M27.6 38.4H36.4' stroke-width='3.4'/%3E%3Cpath d='M32 50V54M32 58.5V66' stroke-width='3.4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../theme-night.css?v=6">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+<link rel="stylesheet" href="../home/brut.css?v=8">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("mo")</script>
+</head><body class="ops">
+<header class="nav on-paper" id="nav"><a class="brand" href="../" aria-label="Service Road home"><svg viewBox="0 0 64 64" aria-hidden="true" class="srmark"><defs><mask id="srm1" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path d="M32 2.5C32 2.5 10.5 29.5 10.5 42.2 10.5 54 20.1 62.5 32 62.5S53.5 54 53.5 42.2C53.5 29.5 32 2.5 32 2.5Z" fill="#fff"/><path d="M32 12.6V16" stroke="#000" stroke-width="1.1" stroke-linecap="round"/><rect x="28.9" y="15.6" width="6.2" height="2.8" rx=".5" fill="#000"/><g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 66 30.4 18M43.5 66 33.6 18" stroke-width="2.5"/><path d="M28.13 29H35.87M25.86 40H38.14" stroke-width="1.3"/><path d="M30.4 18 35.87 29M33.6 18 28.13 29M28.13 29 38.14 40M35.87 29 25.86 40" stroke-width=".95"/><path d="M23.4 48.4H40.6" stroke-width="1.9"/><path d="M32 52V53.6" stroke-width="1.2"/><path d="M32 56.6V58.9" stroke-width="1.5"/><path d="M32 62V66" stroke-width="1.9"/></g></mask></defs><rect width="64" height="64" fill="currentColor" mask="url(#srm1)"/></svg><span>Service Road</span></a>
+<nav class="nav-links" aria-label="Main"><a href="../#morning">Product</a><a href="../#field-record">Field record</a><a href="../#price">Pricing</a><a href="../#trust">Trust</a><a href="https://demo.serviceroad.ca/try" rel="noopener">Try the demo</a></nav>
+<details class="nav-menu"><summary aria-label="Menu"><span></span><span></span></summary><div class="nav-panel" onclick="if(event.target.closest('a'))this.parentNode.open=false"><a href="../#morning">Product</a><a href="../#runs">What it runs</a><a href="../#field-record">Field record</a><a href="../#price">Pricing</a><a href="../#trust">Trust</a><a href="https://demo.serviceroad.ca/try" rel="noopener">Try the demo</a><a href="../faq/">Questions</a><div class="nm-contact"><a class="nm-call" href="tel:+17804020959">Call 780-402-0959</a><a class="nm-text" href="sms:+17804020959">Text</a></div></div></details>
+<a class="nav-cta" href="../#contact"><span class="long">Book a walkthrough</span><span class="short">Book</span></a></header>
+<main>
+
+<!-- HERO -->
+<section class="o-hero"><div class="wrap grid">
+  <div>
+    <p class="eyebrow">Operations for oilfield service companies</p>
+    <h1>Your whole operation. <span>One screen everyone can read.</span></h1>
+    <p class="lede"><b>Replace the spreadsheet everyone has to keep updated.</b> Who's going where, every job and its paperwork, the yard, the cards and the morning numbers, in one place that updates itself.</p>
+    <div class="acts"><a class="btn ink" href="tel:+17804020959">Call 780-402-0959</a><a class="btn line" href="#board">See how it works</a></div>
+    <div class="tags"><span class="tag">Built around your sheet</span><span class="tag">No app to install</span><span class="tag">Data in Canada</span></div>
+  </div>
+  <div class="ch-ui"><div class="phone"><div class="scr" data-ui="board"></div></div></div>
+</div></section>
+
+<!-- THE SHEET -->
+<section class="sec" id="sheet"><div class="wrap">
+  <div class="ch">
+    <div class="ch-copy rv">
+      <p class="eyebrow">Today</p>
+      <h2>Everyone updates the sheet. <span>Nobody trusts it.</span></h2>
+      <p class="lede">Dispatch keeps one tab, the shop keeps another, and the owner keeps it all in their head. By noon it's wrong, and the only way to know who's where is to phone around.</p>
+      <ul class="pts">
+        <li><span><b>Three versions</b> of the same file, and the latest one is on someone's laptop.</span></li>
+        <li><span><b>Field tickets</b> come back days late, so jobs get billed weeks late.</span></li>
+        <li><span><b>New guys can't read it,</b> and when your dispatcher's away, nobody can.</span></li>
+      </ul>
+    </div>
+    <div class="ch-ui rv">
+      <div class="xl" role="img" aria-label="A dispatch spreadsheet with stale rows, conflicting edits and missing tickets">
+        <div class="xl-bar"><b>Dispatch_FINAL_v7 (2).xlsx</b><span>· Edited 9 min ago</span><span class="who"><i style="background:#7A5A3C">D</i><i style="background:#3F5A6B">K</i><i style="background:#6B3F4F">M</i></span></div>
+        <div class="xl-scroll"><table>
+          <tr><th></th><th>Date</th><th>Customer</th><th>LSD</th><th>Unit</th><th>Crew</th><th>Ticket</th><th>Notes</th></tr>
+          <tr><td class="n">41</td><td>Nov 24</td><td>Ridgeline Res.</td><td>06-14-049-07W5</td><td>V-12</td><td>Dale, Kyle</td><td>✓</td><td></td></tr>
+          <tr><td class="n">42</td><td class="stale">Nov 25</td><td>Pinecrest</td><td>11-02-050-09W5</td><td class="clash note">P-04 / V-09?</td><td>Marc</td><td></td><td>who has 214??</td></tr>
+          <tr><td class="n">43</td><td>Nov 25</td><td>Wapiti Pet.</td><td class="hl">14-22-?-08W5</td><td>H-07</td><td>Jess</td><td></td><td>call Dale</td></tr>
+          <tr><td class="n">44</td><td>Nov 26</td><td>Ridgeline Res.</td><td>02-30-048-06W5</td><td>V-12</td><td class="clash">Dale</td><td></td><td>Dale off Wed?</td></tr>
+          <tr><td class="n">45</td><td>Nov 26</td><td></td><td></td><td>T-21</td><td></td><td></td><td>tank back from Edson?</td></tr>
+        </table></div>
+        <div class="xl-foot"><span><b>V-12</b> double-booked Nov 26</span><span><b>2</b> tickets missing</span><span><b>Unit 214</b> location unknown</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- BOARD + LOGBOOK -->
+<section class="sec" id="board"><div class="wrap">
+  <div class="head rv"><p class="eyebrow">The system</p><h2>Same information. <span>Finally in one place, and it stays right.</span></h2><p class="lede">Every screen below is an interactive sketch of the system. The <a href="https://demo.serviceroad.ca/try" rel="noopener">live demo</a> runs the real thing. Tap around: it's laid out for someone who has never used software like this.</p></div>
+  <div class="ch">
+    <div class="ch-copy rv">
+      <p class="eyebrow">01 · Dispatch board</p>
+      <h2>Who's going where, <span>at a glance.</span></h2>
+      <p class="lede">Today and tomorrow, crew by crew. Statuses come in from the field by themselves, so nobody has to phone around.</p>
+      <ul class="pts">
+        <li><span><b>Tap any job</b> to open its full logbook entry: AFE, LSD, company man, unit, hours, photos and ticket.</span></li>
+        <li><span><b>Crews get their run on their phone.</b> One tap says they're on the way, one says they're on site.</span></li>
+        <li><span><b>Changes go out instantly,</b> to the right people only.</span></li>
+      </ul>
+    </div>
+    <div class="ch-ui rv"><div class="phone"><div class="scr" data-ui="board2"></div></div></div>
+  </div>
+
+  <div class="ch flip">
+    <div class="ch-copy rv">
+      <p class="eyebrow">02 · Jobs</p>
+      <h2>Active, pending, done. <span>Every detail one tap down.</span></h2>
+      <p class="lede">Every job keeps its whole history: who booked it, who went, what was used, what was signed and when it was invoiced. Flip through it like a logbook.</p>
+      <ul class="pts">
+        <li><span><b>Pending</b> shows what's waiting on a crew, a unit or a customer.</span></li>
+        <li><span><b>Completed</b> shows what's been ticketed, what's invoiced and what's still unbilled.</span></li>
+      </ul>
+    </div>
+    <div class="ch-ui rv"><div class="panel" data-ui="jobs"></div></div>
+  </div>
+</div></section>
+
+<!-- CREW -->
+<section class="sec" id="crew"><div class="wrap">
+  <div class="ch">
+    <div class="ch-copy rv">
+      <p class="eyebrow">03 · Crew</p>
+      <h2>The right guy on the right job. <span>Every time.</span></h2>
+      <p class="lede">Every person's phone number, tickets, training and hours in one list. When a job needs H2S Alive and a Class 1, it suggests who's qualified, close and not over hours, and says why.</p>
+      <ul class="pts">
+        <li><span><b>Tap to call or text</b> anyone on the crew.</span></li>
+        <li><span><b>Expiring tickets</b> show up weeks ahead, before a guy gets turned away at the gate.</span></li>
+        <li><span><b>You still decide.</b> It suggests, and the dispatcher assigns.</span></li>
+      </ul>
+    </div>
+    <div class="ch-ui rv"><div class="panel" data-ui="crew"></div></div>
+  </div>
+</div></section>
+
+<!-- YARD -->
+<section class="sec" id="yard"><div class="wrap">
+  <div class="ch flip">
+    <div class="ch-copy rv">
+      <p class="eyebrow">04 · Shop &amp; yard</p>
+      <h2>Every truck, tank and barrel. <span>Where it is and what shape it's in.</span></h2>
+      <p class="lede">Units, trailers, rental iron and consumables in one inventory. What's out, what's down, what's due for service and what's running low, without walking the yard.</p>
+      <ul class="pts">
+        <li><span><b>Connects to the GPS you already have</b>, like Motive or Samsara (built to order).</span></li>
+        <li><span><b>A unit marked down</b> drops off tomorrow's board automatically.</span></li>
+      </ul>
+    </div>
+    <div class="ch-ui rv"><div class="panel" data-ui="yard"></div></div>
+  </div>
+</div></section>
+
+<!-- ORDERS -->
+<section class="sec" id="orders"><div class="wrap">
+  <div class="ch">
+    <div class="ch-copy rv">
+      <p class="eyebrow">05 · Orders coming in</p>
+      <h2>Your guys send it in. <span>It's an order before they're back in the truck.</span></h2>
+      <p class="lede">Mechanics, the shop and the field send requests the way they already do: a photo, an email, a pre-trip defect. Texting it in is built to order. The system reads it, fills in the order and shows how sure it is. <b>A person approves anything it isn't sure about.</b></p>
+      <ul class="pts">
+        <li><span><b>Parts, repairs and "unit down"</b> all land in one queue.</span></li>
+        <li><span><b>Amber means check this.</b> It asks instead of guessing.</span></li>
+      </ul>
+    </div>
+    <div class="ch-ui rv"><div class="phone"><div class="scr" data-ui="order"></div></div></div>
+  </div>
+</div></section>
+
+<!-- SPEND -->
+<section class="sec" id="spend"><div class="wrap">
+  <div class="ch flip">
+    <div class="ch-copy rv">
+      <p class="eyebrow">06 · Company cards</p>
+      <h2>Every card swipe, <span>by person, job and category.</span></h2>
+      <p class="lede">Fuel, food, tickets, events, parts and lodging, matched to the guy and the job automatically, with the receipt attached. Odd charges get flagged before month end, not after.</p>
+      <ul class="pts">
+        <li><span><b>Reads your card provider's files</b> (WEX, Corpay, Petro-Pass, Shell or a bank export), so nobody types anything in.</span></li>
+        <li><span><b>We never handle card numbers</b> or move money.</span></li>
+      </ul>
+    </div>
+    <div class="ch-ui rv"><div class="panel" data-ui="spend"></div></div>
+  </div>
+</div></section>
+
+<!-- REPORT -->
+<section class="sec dark" id="report"><div class="wrap">
+  <div class="ch">
+    <div class="ch-copy rv">
+      <p class="eyebrow">07 · The morning report</p>
+      <h2>Yesterday, summed up <span>before your coffee.</span></h2>
+      <p class="lede">Jobs done, hours, what's unbilled and the one thing that's stuck, with the fix already drafted. It goes to whoever you choose, every day, at the time you pick.</p>
+      <div class="when" data-ui="when"><span class="lab">Send at</span></div>
+    </div>
+    <div class="ch-ui rv"><div class="phone"><div class="scr" data-ui="report"></div></div></div>
+  </div>
+</div></section>
+
+<!-- EMAIL -->
+<section class="sec" id="email"><div class="wrap">
+  <div class="ch flip">
+    <div class="ch-copy rv">
+      <p class="eyebrow">08 · Your email, protected</p>
+      <h2>Your own domain. <span>Fake invoices stopped at the door. Built to order.</span></h2>
+      <p class="lede">Proper company email on your domain, set up so nobody can pretend to be you. Built to order: fake vendor invoices and "urgent payment" scams held before anyone pays them, and real orders going straight into the queue. The sketch below shows how it would work.</p>
+      <ul class="pts">
+        <li><span><b>Works with Microsoft 365 or Google Workspace.</b></span></li>
+        <li><span><b>Tap the held email</b> to see why it was stopped.</span></li>
+      </ul>
+    </div>
+    <div class="ch-ui rv"><div class="panel" data-ui="mail"></div></div>
+  </div>
+</div></section>
+
+<!-- ASK -->
+<section class="sec" id="ask"><div class="wrap">
+  <div class="ch">
+    <div class="ch-copy rv">
+      <p class="eyebrow">09 · Ask anything</p>
+      <h2>Ask it like you'd ask your best dispatcher. <span>Get the answer with receipts.</span></h2>
+      <p class="lede">The owner and the COO can ask anything about any job, crew, unit or dollar in plain English. Every answer links to the entries it came from.</p>
+      <ul class="pts">
+        <li><span><b>It only answers with what you're allowed to see.</b> A crew member's question never shows payroll.</span></li>
+      </ul>
+    </div>
+    <div class="ch-ui rv"><div class="panel" data-ui="ask"></div></div>
+  </div>
+</div></section>
+
+<!-- ROLES -->
+<section class="sec" id="roles"><div class="wrap">
+  <div class="ch flip">
+    <div class="ch-copy rv">
+      <p class="eyebrow">10 · Everyone sees their part</p>
+      <h2>One job. <span>Three people, three views.</span></h2>
+      <p class="lede">The owner sees margin and cost. Dispatch sees the schedule and the customer. The crew sees where to go and what to bring. <b>Hidden fields are removed before they leave the server</b>, not just greyed out.</p>
+    </div>
+    <div class="ch-ui rv"><div class="panel roles" data-ui="roles"></div></div>
+  </div>
+</div></section>
+
+<!-- HOW IT'S BUILT -->
+<section class="sec dark" id="built"><div class="wrap">
+  <div class="head rv"><p class="eyebrow">How it's built</p><h2>Built properly, <span>so it's still standing in ten years.</span></h2><p class="lede">Not a spreadsheet with a coat of paint. Four layers, each doing one job, around the software you already pay for.</p></div>
+  <div class="arch rv">
+    <div class="layer core"><div><p class="n">01 · The logbook</p><h3>One source of truth</h3></div><div><p>A proper database stored in Canada holds every job, person, unit and dollar. Who can see what is enforced here, on the server. Your spreadsheet is imported on day one, so nothing starts from blank.</p></div></div>
+    <div class="layer"><div><p class="n">02 · The app</p><h3>Phone first, no install</h3></div><div><p>Opens in any phone browser, with nothing to install, and the field side keeps working with no signal and syncs when it's back.</p></div></div>
+    <div class="layer"><div><p class="n">03 · The intelligence</p><h3>Reads, routes, asks</h3></div><div><p>AI reads incoming emails and photos, turns them into orders and drafts, and routes them to the right person. Every step is retried if it fails, waits for approval where it matters, and is written to the log.</p></div></div>
+    <div class="layer"><div><p class="n">04 · The connections</p><h3>Your tools, talking</h3></div><div><p>Invoices export to accounting, card files come in, FieldCap tickets import, and the morning brief goes out on time. Live syncs and telematics are built to order.</p><div class="ints"><span>QuickBooks</span><span>Sage</span><span>Motive</span><span>Samsara</span><span>OpenInvoice</span><span>Microsoft 365</span><span>Google Workspace</span><span>Your spreadsheet</span></div></div></div>
+  </div>
+  <div class="guar rv">
+    <div><b>Data in Canada</b>Stored in a Canadian region, backed up daily.</div>
+    <div><b>Every action logged</b>Who or what changed it, when, and from which message.</div>
+    <div><b>One switch</b>Turns the AI off. Everything still works by hand.</div>
+    <div><b>You own it</b>Your data and everything we build stays yours.</div>
+  </div>
+  <details class="why-n8n rv"><summary>Do you use n8n, Zapier or Make?</summary><p>Where it helps. Automations your office wants to see and adjust, like the morning report or an accounting sync, can run in n8n on your own server, which is what its licence allows. The core logbook and the AI routing are built in code we maintain, because retries, approvals and the audit trail have to be guaranteed, and a low-code tool can't promise that for something your business runs on.</p></details>
+</div></section>
+
+<!-- ROLLOUT -->
+<section class="sec" id="rollout"><div class="wrap">
+  <div class="head rv"><p class="eyebrow">How we roll it out</p><h2>Nothing breaks. <span>Nobody needs training.</span></h2><p class="lede">You keep running the business the whole time. The sheet stays until you trust the system more than the sheet.</p></div>
+  <div class="steps">
+    <div class="step rv"><p class="wk">Week 0</p><h3>We take your sheet</h3><p>A working session with you and your dispatcher. We map how jobs really move and import everything you already track.</p><p class="out"><b>You get:</b> a plan, a price and your data in the logbook.</p></div>
+    <div class="step rv"><p class="wk">Weeks 1–2</p><h3>Prove it on one crew</h3><p>One crew runs on the board and gets their runs on their phone. The sheet keeps running alongside.</p><p class="out"><b>You get:</b> a working board you can judge for yourself.</p></div>
+    <div class="step rv"><p class="wk">Weeks 3–10</p><h3>Bring in the rest</h3><p>Every crew, the yard, cards, orders, email and the morning report, one at a time, in the order that saves you the most.</p><p class="out"><b>You get:</b> one piece live every week or two.</p></div>
+    <div class="step rv"><p class="wk">After</p><h3>Retire the sheet</h3><p>When the board is more right than the spreadsheet, the spreadsheet goes. We keep improving the system every month.</p><p class="out"><b>You get:</b> a system that grows with you, with no lock-in.</p></div>
+  </div>
+</div></section>
+
+<!-- WHO -->
+<section class="sec tight"><div class="wrap">
+  <div class="head rv"><p class="eyebrow">Not just oilfield</p><h2>Anyone who dispatches <span>or runs on a shared spreadsheet.</span></h2></div>
+  <div class="fits">
+    <a class="fit-card rv" href="../industries/oilfield-and-energy-services/"><h3>Oilfield &amp; energy services</h3><p>Vac and pressure trucks, hot shots, rentals and well-site crews.</p><span class="go">Oilfield →</span></a>
+    <a class="fit-card rv" href="../industries/equipment-rental/"><h3>Equipment rental</h3><p>Tanks, light towers, bins and iron going out and coming back.</p><span class="go">Rental →</span></a>
+    <a class="fit-card rv" href="../industries/hauling-and-waste/"><h3>Hauling, trades &amp; field service</h3><p>Trucks, routes, service techs and the jobs between them.</p><span class="go">Hauling →</span></a>
+  </div>
+</div></section>
+
+<!-- CLOSE -->
+<section class="close" id="contact"><div class="wrap"><div class="box rv">
+  <p class="eyebrow">Start with a conversation</p>
+  <h2>Bring your spreadsheet. <span>We'll show you your business on one screen.</span></h2>
+  <p class="lede">A 30-minute walkthrough of how your jobs move today, and an honest answer about where this would save you the most.</p>
+  <div class="acts"><a class="btn ink" href="tel:+17804020959">Call Nicholas · 780-402-0959</a><a class="btn line" href="sms:+17804020959">Text</a></div>
+  <div class="who"><img src="../assets/about/nicholas.webp" width="52" height="64" alt="" loading="lazy"><img src="../assets/about/rylee-sm.webp" width="52" height="64" alt="" loading="lazy"><p><b>Nicholas Bacon</b> takes your call. <b>Rylee Benson</b> builds and supports your system. Both in Northern Alberta. <a href="../quote/">Or see a price range first →</a></p></div>
+</div></div></section>
+
+</main>
+
+<footer class="foot"><div class="wrap">
+<div class="foot-grid foot-grid-5">
+<div class="foot-brand"><svg viewBox="0 0 64 64" aria-hidden="true" class="srmark"><defs><mask id="srm2" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path d="M32 2.5C32 2.5 10.5 29.5 10.5 42.2 10.5 54 20.1 62.5 32 62.5S53.5 54 53.5 42.2C53.5 29.5 32 2.5 32 2.5Z" fill="#fff"/><path d="M32 12.6V16" stroke="#000" stroke-width="1.1" stroke-linecap="round"/><rect x="28.9" y="15.6" width="6.2" height="2.8" rx=".5" fill="#000"/><g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 66 30.4 18M43.5 66 33.6 18" stroke-width="2.5"/><path d="M28.13 29H35.87M25.86 40H38.14" stroke-width="1.3"/><path d="M30.4 18 35.87 29M33.6 18 28.13 29M28.13 29 38.14 40M35.87 29 25.86 40" stroke-width=".95"/><path d="M23.4 48.4H40.6" stroke-width="1.9"/><path d="M32 52V53.6" stroke-width="1.2"/><path d="M32 56.6V58.9" stroke-width="1.5"/><path d="M32 62V66" stroke-width="1.9"/></g></mask></defs><rect width="64" height="64" fill="currentColor" mask="url(#srm2)"/></svg><span>Service Road</span><p>From the first call to the final invoice. Built in Alberta.</p></div>
+<div><p class="foot-h">Solutions</p><a href="../operations/">Operations system</a><a href="../solutions/websites-and-search/">Websites &amp; search</a><a href="../solutions/ads-and-lead-capture/">AI intake &amp; lead capture</a><a href="../solutions/quoting-and-booking/">Quoting &amp; booking</a><a href="../solutions/dispatch-and-crew-orchestration/">Dispatch &amp; crews</a><a href="../solutions/asset-and-job-visibility/">Asset &amp; job visibility</a><a href="../solutions/job-proof-and-close-out/">Job proof &amp; close-out</a><a href="../solutions/integrations/">Integrations</a><a href="../solutions/data-security-and-infrastructure/">Data, security &amp; infrastructure</a></div>
+<div><p class="foot-h">Industries</p><a href="../industries/equipment-rental/">Equipment rental</a><a href="../industries/oilfield-and-energy-services/">Oilfield &amp; energy services</a><a href="../industries/trades-and-contractors/">Trades &amp; contractors</a><a href="../industries/hauling-and-waste/">Hauling &amp; waste</a><p class="foot-h" style="margin-top:22px">Built for</p><a href="../for/owners/">Owners &amp; managers</a><a href="../for/dispatch-and-operations/">Dispatch &amp; operations</a><a href="../for/office-and-admin/">Office &amp; admin</a><a href="../for/field-crews/">Drivers &amp; field crews</a></div>
+<div><p class="foot-h">Reach us</p><a href="tel:+17804020959">780-402-0959</a><a href="mailto:hello@example.com">hello@example.com</a><a href="../ai/">How we use AI</a><p class="foot-p">Northern Alberta<br>Working across Western Canada</p></div>
+</div>
+<div class="foot-bottom"><p>© 2026 Service Road · Business Solutions · Northern Alberta · <a href="../privacy/">Privacy</a></p></div></div></footer>
+<script src="ops.js?v=1"></script>
+<script src="../home/motion.js?v=6"></script>
+</body></html>

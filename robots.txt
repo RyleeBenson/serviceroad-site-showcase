@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /assets/job/live/
+
+Sitemap: https://serviceroad.ca/sitemap.xml

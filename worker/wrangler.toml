@@ -1,0 +1,31 @@
+# serviceroad.ca/api/* — estimate and call requests. Deploy: npx wrangler deploy (from this folder).
+# NOTIFY_TO (where requests are emailed) is a secret set by Rylee: npx wrangler secret put NOTIFY_TO
+name = "serviceroad-quote"
+main = "src/index.js"
+compatibility_date = "2026-06-01"
+workers_dev = false
+routes = [
+  { pattern = "serviceroad.ca/api/*", zone_name = "serviceroad.ca" },
+  { pattern = "www.serviceroad.ca/api/*", zone_name = "serviceroad.ca" },
+]
+
+[vars]
+SITE_DOMAIN = "serviceroad.ca"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "serviceroad-quotes"
+database_id = "<D1_DATABASE_ID>"
+migrations_dir = "migrations"
+
+# No address restriction here: on this plan the binding can only send to verified
+# Email Routing destinations, which is exactly the inbox we want.
+[[send_email]]
+name = "EMAIL"
+
+# Workers AI for /api/ask (the home page question box). No keys.
+[ai]
+binding = "AI"
+
+[observability]
+enabled = true

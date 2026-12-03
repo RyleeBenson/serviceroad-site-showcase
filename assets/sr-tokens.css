@@ -1,0 +1,56 @@
+/* Service Road shared design tokens (v2.0, Restrained Corporate Telemetry).
+   Same names and values as the iOS app's SR tokens: serviceroad-ios/docs/service-road-ultimate-plan.md §2.1.
+   Switch with <html data-theme="night|paper">. Night Shift is the default. */
+
+/* Night Shift (Default Primary) */
+:root,
+:root[data-theme="night"] {
+  --sr-bg: #0F131A;           /* iOS SR.ink: #07080A */
+  --sr-surface: #181E29;      /* iOS SR.panel: #111216 */
+  --sr-well: #0B0E14;         /* iOS SR.panel2: #1B1C21 */
+  --sr-border: rgba(255, 255, 255, 0.08);
+  --sr-text: #F2EEE8;
+  --sr-muted: #A29D95;
+  --sr-accent: #C87533;       /* iOS SR.copper: #D9A273 */
+  color-scheme: dark;
+}
+
+/* Paper Mode (High-Glare Field) */
+:root[data-theme="paper"],
+[data-theme="paper"] {
+  --sr-bg: #F4F1EA;
+  --sr-surface: #FFFFFF;
+  --sr-well: #E8E3D9;
+  --sr-border: #18181B;
+  --sr-text: #111111;
+  --sr-muted: #52525B;
+  --sr-accent: #9E551E;
+  color-scheme: light;
+}
+[data-theme="night"] {
+  --sr-bg: #0F131A; --sr-surface: #181E29; --sr-well: #0B0E14; --sr-border: rgba(255, 255, 255, 0.08);
+  --sr-text: #F2EEE8; --sr-muted: #A29D95; --sr-accent: #C87533;
+}
+
+/* Surgical Status Signals (both modes) */
+:root {
+  --sr-go: #10B981;           /* Active / En Route / On Site */
+  --sr-info: #3B82F6;         /* Scheduled / Standby / Dispatched */
+  --sr-stop: #D93829;         /* Urgent / On The Wire / Down */
+  --sr-warn: #D97706;         /* Maintenance / Wait / Requested */
+
+  /* Motion: critically damped, zero bounce (iOS .spring(response: 0.24, dampingFraction: 0.92)) */
+  --sr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sr-dur: 200ms;
+  --sr-dur-fast: 180ms;
+  --sr-dur-slow: 220ms;
+  --sr-type-ms: 13;           /* typewriter, ms per glyph, incoming telemetry only */
+
+  /* Type */
+  --sr-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sr-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --sr-dur: 150ms; --sr-dur-fast: 150ms; --sr-dur-slow: 150ms; --sr-type-ms: 0; }
+}

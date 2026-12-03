@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Service Road · 30s ad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Kalam:wght@400&display=swap">
+<style>
+:root{--ink:#0A0A0B;--ink2:#121316;--panel:#17181C;--paper:#F4F2EE;--paper2:#ECE9E3;--text:#16171A;--muted:#6E6A64;--light:#F1EDE6;--lm:#A39E96;
+  --copper:#B8743F;--hi:#D9A273;--red:#E8836A;--amber:#D99A2B;--green:#3F9B6B;--line:rgba(10,10,11,.10);--lineL:rgba(241,237,230,.12);
+  --sans:"Geist",ui-sans-serif,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;height:100%;overflow:hidden}
+body{display:grid;place-items:center;font-family:var(--sans);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
+#stage{position:relative;overflow:hidden;background:var(--ink);color:var(--light);transform-origin:center}
+.f45{width:1080px;height:1350px}.f916{width:1080px;height:1920px}.f169{width:1920px;height:1080px}
+.layer{position:absolute;inset:0}
+.mono{font-family:var(--mono);font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.ln{display:block;overflow:hidden;padding:.02em 0 .1em}.ln>span{display:block;will-change:transform}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em}.w>span{display:inline-block}
+
+/* plates (Blender renders) */
+canvas.plate{position:absolute;inset:0;width:100%;height:100%}
+.vig{background:radial-gradient(120% 90% at 50% 45%,transparent 40%,rgba(0,0,0,.55) 100%)}
+.grain{opacity:.07;mix-blend-mode:overlay;background-size:220px 220px}
+
+/* brand bug */
+.bug{position:absolute;left:64px;top:60px;display:flex;align-items:center;gap:12px;font-size:28px;font-weight:600;letter-spacing:-.01em;z-index:40;color:var(--light)}
+.mark{width:38px;height:38px;color:var(--copper)}
+.bug.dark{color:var(--text)}
+
+/* ===== S1 open ===== */
+#s1 .side169{display:none}.f169 #s1 .side169{display:block;background:linear-gradient(90deg,rgba(10,10,11,.88) 0%,rgba(10,10,11,.6) 38%,rgba(10,10,11,0) 62%)}
+#s1 .txt{position:absolute;left:72px;right:72px;bottom:330px}
+.f916 #s1 .txt{bottom:520px}
+.f169 #s1 .txt{left:110px;bottom:auto;top:300px;width:900px}
+.kick{font-size:24px;color:var(--hi);margin-bottom:26px}
+.h1{font-size:112px;line-height:.98;letter-spacing:-.05em;font-weight:400}
+.f169 .h1{font-size:104px}
+.call{position:absolute;left:72px;right:72px;bottom:90px;display:flex;align-items:center;gap:26px;padding:26px 30px;border-radius:30px;
+  background:rgba(23,24,28,.72);backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);border:1px solid var(--lineL);box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.f916 .call{bottom:230px}
+.f169 .call{left:auto;right:110px;width:720px;bottom:110px}
+.call .av{position:relative;flex:none;width:84px;height:84px;border-radius:50%;background:#2A2B30;display:grid;place-items:center;font-size:30px;font-weight:500}
+.call .ring{position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--hi);opacity:0}
+.call b{display:block;font-size:34px;font-weight:500;letter-spacing:-.02em}
+.call span{display:block;font-size:24px;color:var(--lm);margin-top:4px}
+.call .btns{margin-left:auto;display:flex;gap:16px}
+.call .btns i{width:72px;height:72px;border-radius:50%;display:grid;place-items:center}
+.call .btns i svg{width:32px;height:32px;fill:#fff}
+.call .no{background:#D2543F}.call .yes{background:#36A167}
+
+/* ===== S2 pile-up ===== */
+#s2{background:radial-gradient(100% 70% at 50% 30%,#18191D 0%,#0A0A0B 70%)}
+#s2 .head{position:absolute;left:72px;right:72px;top:150px}
+.f916 #s2 .head{top:260px}
+.f169 #s2 .head{left:110px;right:auto;width:760px;top:50%;transform:translateY(-50%)}
+.h2{font-size:76px;line-height:1.02;letter-spacing:-.045em;font-weight:400}
+.h2 em{font-style:normal;color:var(--hi)}
+.pile{position:absolute;left:50%;margin-left:-468px;top:600px;width:936px;height:10px;perspective:1600px}
+.f916 .pile{top:860px}
+.f169 .pile{left:auto;margin-left:0;right:110px;top:200px;width:820px}
+.nt{position:absolute;left:0;right:0;display:flex;align-items:center;gap:22px;padding:24px 28px;border-radius:26px;background:rgba(30,31,36,.92);
+  border:1px solid var(--lineL);box-shadow:0 30px 60px -24px rgba(0,0,0,.9);transform-origin:50% 0}
+.nt .ic{flex:none;width:68px;height:68px;border-radius:18px;display:grid;place-items:center;background:rgba(241,237,230,.07)}
+.nt .ic svg{width:34px;height:34px;fill:none;stroke:var(--light);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nt.r .ic{background:rgba(214,92,64,.18)}.nt.r .ic svg{stroke:var(--red)}
+.nt b{display:block;font-size:32px;font-weight:500;letter-spacing:-.015em}
+.nt span{display:block;font-size:24px;color:var(--lm);margin-top:3px}
+.nt .tm{margin-left:auto;align-self:flex-start;font-size:20px;color:var(--lm)}
+.nt .hand{font-family:Kalam,cursive;font-size:36px;font-weight:400;letter-spacing:0}
+
+/* ===== S3 loss ===== */
+#s3 .box{position:absolute;left:72px;right:72px;bottom:170px}
+.f916 #s3 .box{bottom:400px}
+.f169 #s3 .box{left:110px;bottom:auto;top:50%;transform:translateY(-50%)}
+.big{font-size:150px;line-height:.92;letter-spacing:-.055em;font-weight:400}
+.cost{font-size:120px;letter-spacing:-.045em;color:var(--red);margin-top:40px;font-variant-numeric:tabular-nums;font-weight:300}
+.sub{font-size:34px;color:var(--lm);margin-top:12px}
+
+/* ===== S4 the road ===== */
+#s4{background:var(--paper);color:var(--text)}
+#s4 .title{position:absolute;left:72px;right:72px;top:150px;z-index:5}
+.f916 #s4 .title{top:250px}
+.f169 #s4 .title{left:110px;top:120px}
+#s4 .title .h2{color:var(--text)}
+#view{position:absolute;inset:0;perspective:2400px;perspective-origin:50% 40%}
+#world{position:absolute;left:0;top:0;width:3600px;height:2400px;transform-origin:0 0;transform-style:preserve-3d}
+#world::before{content:"";position:absolute;inset:-800px;background-image:radial-gradient(rgba(10,10,11,.09) 1.6px,transparent 1.8px);background-size:44px 44px}
+#road{position:absolute;left:0;top:0;overflow:visible}
+.st{position:absolute;width:760px;background:#fff;border-radius:34px;border:1px solid var(--line);box-shadow:0 2px 0 rgba(10,10,11,.03),0 60px 90px -50px rgba(10,10,11,.35);padding:34px;transform:translate(-50%,-50%)}
+.st .lab{display:flex;align-items:center;gap:12px;font-size:20px;color:var(--copper);margin-bottom:24px}
+.st .lab i{width:12px;height:12px;border-radius:50%;background:var(--copper)}
+.st .lab .n{margin-left:auto;color:var(--muted)}
+/* st1 chat */
+.thr .who{display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.thr .av{width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--light);display:grid;place-items:center;font-size:22px;font-weight:500}
+.thr b{font-size:28px;font-weight:500;display:block}.thr .who span{font-size:21px;color:var(--muted)}
+.bub{max-width:82%;padding:18px 24px;border-radius:26px;font-size:29px;line-height:1.28;margin-bottom:14px}
+.bub.in{background:var(--paper2);border-bottom-left-radius:8px}
+.bub.out{background:var(--ink);color:var(--light);margin-left:auto;border-bottom-right-radius:8px}
+.bub.out b{color:var(--hi);font-weight:500}
+.slot{position:relative;min-height:116px}
+.typing{position:absolute;right:0;top:0;display:flex;gap:9px;padding:22px 26px;border-radius:26px;background:var(--ink)}
+.typing i{width:11px;height:11px;border-radius:50%;background:var(--lm)}
+.chip{display:inline-flex;align-items:center;gap:10px;font-size:19px;color:var(--copper);border:1px solid rgba(184,116,63,.4);border-radius:999px;padding:9px 16px}
+.chiprow{display:flex;justify-content:flex-end;margin-top:6px}
+/* st2 intake */
+.fld{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.fld:last-of-type{border-bottom:0}
+.fld .k{width:150px;flex:none;font-size:18px;color:var(--muted)}
+.fld .v{font-size:30px;letter-spacing:-.015em;position:relative}
+.fld .v .cur{display:inline-block;width:3px;height:30px;background:var(--copper);vertical-align:-4px;margin-left:2px}
+.conf{margin-left:auto;font-size:18px;padding:7px 13px;border-radius:999px;background:rgba(63,155,107,.12);color:var(--green)}
+.conf.am{background:rgba(217,154,43,.15);color:#A8730E}
+.ai{display:flex;align-items:center;gap:12px;margin-top:20px;padding:16px 20px;border-radius:18px;background:rgba(217,154,43,.1);font-size:22px;color:#7E5609}
+/* st3 calendar */
+.cal{display:grid;grid-template-columns:70px repeat(5,1fr);gap:0;position:relative}
+.cal .d{font-size:19px;color:var(--muted);text-align:center;padding-bottom:14px}
+.cal .d b{display:block;font-size:30px;color:var(--text);font-weight:500;letter-spacing:-.02em}
+.cal .h{font-size:16px;color:var(--muted);height:64px;border-top:1px solid var(--line);padding-top:6px}
+.cal .c{height:64px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.blk{position:absolute;border-radius:14px;padding:10px 14px;font-size:19px;line-height:1.25;background:var(--paper2);color:var(--muted)}
+.blk.hot{background:var(--ink);color:var(--light);box-shadow:0 20px 40px -18px rgba(10,10,11,.6)}
+.blk.hot b{color:var(--hi);font-weight:500;display:block;font-size:20px}
+/* st4 map */
+.map{position:relative;height:420px;border-radius:22px;overflow:hidden;background:#E9E5DD}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.drv{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--ink);border:4px solid #fff;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);display:grid;place-items:center}
+.drv svg{width:30px;height:30px;fill:none;stroke:var(--hi);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eta{position:absolute;right:18px;top:18px;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 14px 30px -14px rgba(0,0,0,.35)}
+.eta b{display:block;font-size:30px;font-weight:500;letter-spacing:-.02em}.eta span{font-size:18px;color:var(--muted)}
+.runs{display:flex;gap:10px;margin-top:22px;align-items:center}
+.runs i{width:44px;height:44px;border-radius:50%;background:var(--paper2);display:grid;place-items:center;font-size:16px;font-style:normal;color:var(--muted);font-weight:500}
+.runs i.ok{background:var(--ink);color:var(--hi)}
+.runs span{margin-left:auto;font-size:22px}
+/* st5 proof */
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ph{height:300px;border-radius:22px;overflow:hidden;position:relative;background:#2a2722}
+.ph canvas{width:100%;height:100%;display:block}
+.ph .flash{position:absolute;inset:0;background:#fff;opacity:0}
+.ph .gps{position:absolute;left:12px;bottom:12px;font-size:15px;color:#fff;background:rgba(0,0,0,.45);padding:7px 10px;border-radius:10px}
+.sig{height:300px;border-radius:22px;border:1px dashed rgba(10,10,11,.2);position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+.sig svg{position:absolute;inset:20px 10px 60px}
+.sig span{font-size:18px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.stamp{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+/* st6 invoice */
+.inv .row{display:flex;justify-content:space-between;font-size:26px;padding:12px 0;color:var(--muted)}
+.inv .row b{color:var(--text);font-weight:400}
+.inv .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:10px;padding-top:20px}
+.inv .tot b{font-size:64px;letter-spacing:-.04em;font-weight:400;font-variant-numeric:tabular-nums}
+.sync{display:flex;align-items:center;gap:14px;margin-top:22px;padding:16px 20px;border-radius:18px;background:var(--paper2);font-size:22px}
+.sync .qb{width:40px;height:40px;border-radius:50%;background:#2CA01C;color:#fff;display:grid;place-items:center;font-weight:600;font-size:17px}
+.sync .tick{margin-left:auto;color:var(--green);font-size:20px}
+.paid{position:absolute;right:34px;top:26px;font-size:44px;font-weight:600;letter-spacing:.08em;color:var(--green);border:5px solid var(--green);border-radius:16px;padding:6px 20px;transform:rotate(-8deg)}
+/* HUD rail */
+#hud{position:absolute;left:72px;right:72px;bottom:80px;z-index:6;padding:26px 30px 22px;border-radius:28px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(10,10,11,.3)}
+.f916 #hud{bottom:170px}
+.f169 #hud{left:50%;right:auto;width:1100px;margin-left:-550px;bottom:64px}
+.rail{position:relative;display:grid;grid-template-columns:repeat(6,1fr);list-style:none;padding-top:36px}
+.rail::before{content:"";position:absolute;left:10px;right:10px;top:10px;height:3px;background:rgba(10,10,11,.1);border-radius:3px}
+.rail .fill{position:absolute;left:10px;top:10px;height:3px;background:var(--copper);border-radius:3px;width:0}
+.rail li{position:relative;font-size:21px;color:var(--muted);letter-spacing:-.01em}
+.rail li::before{content:"";position:absolute;left:0;top:-36px;width:23px;height:23px;border-radius:50%;background:#fff;border:3px solid rgba(10,10,11,.18);box-sizing:border-box;transition:none}
+.rail li.on{color:var(--text)}.rail li.on::before{background:var(--copper);border-color:var(--copper)}
+#cap{position:absolute;left:72px;right:72px;top:150px;z-index:5;font-size:64px;line-height:1.04;letter-spacing:-.04em;color:var(--text)}
+.f916 #cap{top:250px}.f169 #cap{left:110px;top:120px;width:900px}
+#cap b{font-weight:400;color:var(--copper)}
+
+/* ===== S5 offer ===== */
+#s5{background:radial-gradient(120% 80% at 50% 0%,#17181C 0%,#0A0A0B 65%)}
+#s5 .wrap{position:absolute;left:72px;right:72px;top:170px}
+.f916 #s5 .wrap{top:330px}
+.f169 #s5 .wrap{left:110px;right:auto;width:840px;top:50%;transform:translateY(-50%)}
+#s5 .h2{font-size:92px}
+.f169 #s5 .h2{font-size:86px}
+.mods{position:absolute;left:72px;right:72px;bottom:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.f916 .mods{bottom:330px;grid-template-columns:1fr;gap:16px}
+.f169 .mods{left:auto;right:110px;width:780px;bottom:auto;top:50%;transform:translateY(-50%);grid-template-columns:1fr}
+.mod{position:relative;padding:28px;border-radius:26px;border:1px solid var(--lineL);background:rgba(241,237,230,.03);min-height:220px;display:flex;flex-direction:column}
+.f916 .mod,.f169 .mod{min-height:0;flex-direction:row;align-items:center;gap:24px}
+.mod .n{font-size:20px;color:var(--lm)}
+.mod b{display:block;font-size:34px;font-weight:400;letter-spacing:-.02em;margin-top:auto;line-height:1.1}
+.f916 .mod b,.f169 .mod b{margin-top:0}
+.mod span{display:block;font-size:22px;color:var(--lm);margin-top:8px}
+.mod.on{border-color:var(--copper);background:rgba(184,116,63,.12)}
+.mod.on .n{color:var(--hi)}
+.mod .lk{position:absolute;top:50%;right:-18px;width:18px;height:3px;background:var(--copper);transform-origin:0 50%}
+.f916 .mod .lk,.f169 .mod .lk{right:auto;top:auto;left:50px;bottom:-16px;width:3px;height:16px;transform-origin:50% 0}
+
+/* ===== S6 price ===== */
+#s6{background:var(--paper);color:var(--text)}
+#s6 .wrap{position:absolute;left:72px;right:72px;top:150px}
+.f916 #s6 .wrap{top:250px}
+.f169 #s6 .wrap{left:110px;right:auto;width:760px;top:50%;transform:translateY(-50%)}
+#s6 .h2{font-size:88px;color:var(--text)}
+.picks{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.pick{font-size:26px;padding:13px 22px;border-radius:999px;border:1px solid rgba(10,10,11,.2);background:#fff;display:inline-flex;align-items:center;gap:10px}
+.pick i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(10,10,11,.25);display:grid;place-items:center;font-style:normal;font-size:14px;color:transparent}
+.pick.on{background:var(--ink);color:var(--light);border-color:var(--ink)}
+.pick.on i{border-color:var(--hi);background:var(--hi);color:var(--ink)}
+.pcard{position:absolute;left:72px;right:72px;bottom:120px;background:var(--ink);color:var(--light);border-radius:34px;padding:46px;box-shadow:0 60px 90px -40px rgba(10,10,11,.55)}
+.f916 .pcard{bottom:280px}
+.f169 .pcard{left:auto;right:110px;width:820px;bottom:auto;top:50%;transform:translateY(-50%)}
+.pk{font-size:21px;color:var(--lm);margin-bottom:12px}
+.pbig{font-size:104px;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;margin-bottom:34px}
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:28px 0 0;border-top:1px solid rgba(255,255,255,.1)}
+.pmid{font-size:44px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pmid small{font-size:24px;color:var(--lm)}
+.url1{display:inline-block;margin-top:30px;font-size:24px;color:var(--copper)}
+
+/* ===== S7 end ===== */
+#s7 .endc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#emark{width:250px;height:250px;overflow:visible}
+.word{font-size:96px;font-weight:600;letter-spacing:-.04em;margin-top:26px}
+.tag{font-size:42px;color:var(--light);letter-spacing:-.025em;margin-top:18px;font-weight:400;max-width:20ch;line-height:1.12}
+.url{margin-top:52px;font-size:38px;padding:24px 42px;border-radius:20px;background:var(--copper);color:#fff;letter-spacing:.01em;font-weight:500}
+.ab{margin-top:34px;font-size:21px;color:var(--lm)}
+
+#flash{background:#fff;opacity:0;pointer-events:none;z-index:90}
+#ctl{position:fixed;left:12px;right:12px;bottom:10px;display:flex;gap:10px;align-items:center;font:12px var(--mono);color:#aaa;z-index:99}
+#ctl input{flex:1}
+.render #ctl{display:none}
+</style>
+</head><body>
+<div id="stage">
+
+  <!-- S1 · open -->
+  <section class="layer" id="s1">
+    <canvas class="plate" id="pOpen"></canvas>
+    <div class="layer vig"></div>
+    <div class="layer" style="background:linear-gradient(180deg,rgba(10,10,11,0) 28%,rgba(10,10,11,.55) 50%,rgba(10,10,11,.94) 78%)"></div>
+    <div class="layer side169"></div>
+    <div class="txt">
+      <p class="kick mono" id="k1">6:42 pm · Eastgate</p>
+      <h1 class="h1"><span class="ln"><span>Every job starts</span></span><span class="ln"><span>with a call.</span></span></h1>
+    </div>
+    <div class="call" id="call">
+      <div class="av">MR<i class="ring"></i><i class="ring"></i></div>
+      <div><b>Mike Russo</b><span>Ridgeline Builders · mobile</span></div>
+      <div class="btns"><i class="no"><svg viewBox="0 0 24 24"><path d="M12 9c-3.6 0-7 1-9.5 2.8-.6.4-.7 1.2-.3 1.8l1.6 2c.4.5 1.1.6 1.6.3l2.2-1.3c.4-.3.6-.7.6-1.2V12c1.2-.4 2.5-.6 3.8-.6s2.6.2 3.8.6v1.4c0 .5.2.9.6 1.2l2.2 1.3c.5.3 1.2.2 1.6-.3l1.6-2c.4-.6.3-1.4-.3-1.8C19 10 15.6 9 12 9z"/></svg></i><i class="yes"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></i></div>
+    </div>
+  </section>
+
+  <!-- S2 · pile-up -->
+  <section class="layer" id="s2">
+    <div class="head"><h2 class="h2"><span class="ln"><span>And it lands on whoever’s</span></span><span class="ln"><span><em>phone is closest.</em></span></span></h2></div>
+    <div class="pile" id="pile">
+      <div class="nt r"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/><path d="M16 3l5 5M21 3l-5 5"/></svg></div><div><b>Missed call · Mike Russo</b><span>Crew’s on site, phone in the truck</span></div><span class="tm mono">6:42</span></div>
+      <div class="nt"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/><path d="M8 14h8"/></svg></div><div><b>Voicemail · 0:42</b><span>“Need a bin at Eastgate tomorrow…”</span></div><span class="tm mono">6:43</span></div>
+      <div class="nt"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M7 21l3-4M17 21l-3-4"/></svg></div><div><b class="hand">Ridgeline 20yd Tue??</b><span>Yard whiteboard</span></div><span class="tm mono">7:10</span></div>
+      <div class="nt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/></svg></div><div><b>“who’s got this one?”</b><span>Crew chat · 3 unread</span></div><span class="tm mono">7:31</span></div>
+      <div class="nt r"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/><path d="M16 3l5 5M21 3l-5 5"/></svg></div><div><b>Missed call (2) · Mike Russo</b><span>No voicemail</span></div><span class="tm mono">8:05</span></div>
+      <div class="nt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/></svg></div><div><b>Mike Russo</b><span>“nvm, got someone else”</span></div><span class="tm mono">8:19</span></div>
+    </div>
+  </section>
+
+  <!-- S3 · loss -->
+  <section class="layer" id="s3">
+    <div class="box"><p class="big"><span class="ln"><span>No reply.</span></span><span class="ln"><span>No job.</span></span></p><p class="cost">−$<span id="lost">0</span></p><p class="sub">Mike booked the next yard.</p></div>
+  </section>
+
+  <!-- S4 · the road -->
+  <section class="layer" id="s4">
+    <div id="view"><div id="world">
+      <svg id="road" width="3600" height="2400"><path id="rpath" d="" fill="none" stroke="rgba(10,10,11,.08)" stroke-width="14" stroke-linecap="round"/><path id="rdraw" d="" fill="none" stroke="#B8743F" stroke-width="6" stroke-linecap="round"/><circle id="tok" r="16" fill="#B8743F"/><circle id="tokr" r="16" fill="none" stroke="#B8743F" stroke-width="3"/></svg>
+
+      <div class="st" id="st1"><p class="lab mono"><i></i>Received<span class="n">01</span></p>
+        <div class="thr"><div class="who"><div class="av">MR</div><div><b>Mike Russo</b><span>Ridgeline Builders</span></div></div>
+          <div class="bub in" id="b1">20 yd bin at Eastgate tmrw am. Gate 4471</div>
+          <div class="slot"><div class="typing" id="typ"><i></i><i></i><i></i></div><div class="bub out" id="b2"><b>Booked ✓</b> 20-yd roll-off, Tue 7–9 am, Eastgate lot 14.</div></div>
+          <div class="chiprow"><span class="chip mono" id="chip">Replied in 4 s</span></div></div></div>
+
+      <div class="st" id="st2"><p class="lab mono"><i></i>AI intake<span class="n">02</span></p>
+        <div class="fld"><span class="k mono">Customer</span><span class="v" data-t="Ridgeline Builders"></span><span class="conf mono">98%</span></div>
+        <div class="fld"><span class="k mono">Site</span><span class="v" data-t="Eastgate · lot 14"></span><span class="conf mono">92%</span></div>
+        <div class="fld"><span class="k mono">Bin</span><span class="v" data-t="20 yd roll-off"></span><span class="conf mono">99%</span></div>
+        <div class="fld"><span class="k mono">Gate code</span><span class="v" data-t="4471"></span><span class="conf am mono">Confirm</span></div>
+        <div class="ai" id="ai">AI asked Mike to confirm the gate code. A person checks anything it isn’t sure of.</div></div>
+
+      <div class="st" id="st3"><p class="lab mono"><i></i>Booked<span class="n">03</span></p>
+        <div class="cal" id="cal"></div></div>
+
+      <div class="st" id="st4"><p class="lab mono"><i></i>Dispatched<span class="n">04</span></p>
+        <div class="map"><svg viewBox="0 0 690 420" preserveAspectRatio="none" id="msvg">
+          <g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-20 300 H720"/><path d="M180 -20 V440"/><path d="M-20 120 C200 140 360 60 720 90"/><path d="M480 -20 C470 160 520 300 500 440"/></g>
+          <g stroke="#fff" stroke-width="7" fill="none" opacity=".8"><path d="M-20 210 H720"/><path d="M330 -20 V440"/><path d="M600 -20 V440"/><path d="M60 -20 V440"/></g>
+          <path id="route" d="M70 380 C120 300 170 310 180 250 S240 130 330 120 S470 110 500 160 S560 250 610 240" fill="none" stroke="#B8743F" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="610" cy="240" r="14" fill="#16171A"/><circle cx="610" cy="240" r="5" fill="#D9A273"/>
+        </svg><div class="drv" id="drv"><svg viewBox="0 0 24 24"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
+          <div class="eta"><b>ETA 7:38</b><span>Dave K. · Unit 214</span></div></div>
+        <div class="runs" id="runs"><i>DK</i><i>JS</i><i>AM</i><i>TR</i><i>LP</i><i>BW</i><i>CN</i><i>RH</i><span><b id="conf8">0</b> of 8 runs confirmed</span></div></div>
+
+      <div class="st" id="st5"><p class="lab mono"><i></i>On site<span class="n">05</span></p>
+        <div class="proof"><div class="ph"><canvas id="photo" width="640" height="560"></canvas><div class="flash" id="pflash"></div><span class="gps mono">51.0447, −114.0719 · 7:42</span></div>
+          <div class="sig"><svg viewBox="0 0 300 160"><path id="sigp" d="M10 110 C30 40 50 40 55 100 S80 150 95 90 S120 30 130 95 S150 140 165 80 C175 50 185 60 190 95 S215 120 235 70 C245 50 260 60 290 75" fill="none" stroke="#16171A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Signed · Mike Russo</span></div></div>
+        <div class="stamp"><span class="chip mono">Photo</span><span class="chip mono">Signature</span><span class="chip mono">GPS + time</span><span class="chip mono">Works offline</span></div></div>
+
+      <div class="st inv" id="st6"><p class="lab mono"><i></i>Invoiced · Paid<span class="n">06</span></p>
+        <div class="row"><span>INV-4471 · Ridgeline Builders</span><b>Tue</b></div>
+        <div class="row"><span>20-yd roll-off, 7 days</span><b>$420.00</b></div>
+        <div class="row"><span>Delivery + haul</span><b>$60.00</b></div>
+        <div class="tot"><span class="mono" style="font-size:20px;color:var(--muted)">Total</span><b>$<span id="itot">0.00</span></b></div>
+        <div class="sync" id="sync"><span class="qb">qb</span>Synced to QuickBooks<span class="tick mono">✓ Matched</span></div>
+        <div class="paid" id="paid">PAID</div></div>
+    </div></div>
+    <div class="title" id="t4"><h2 class="h2"><span class="ln"><span>Service Road</span></span><span class="ln"><span>carries the job.</span></span></h2></div>
+    <p id="cap"><span class="ln"><span>From the first call</span></span><span class="ln"><span>to the <b>final invoice.</b></span></span></p>
+    <div id="hud"><ol class="rail"><span class="fill" id="fill"></span><li>Received</li><li>Booked</li><li>Dispatched</li><li>On site</li><li>Invoiced</li><li>Paid</li></ol></div>
+  </section>
+
+  <!-- S5 · offer -->
+  <section class="layer" id="s5">
+    <div class="wrap">
+      <h2 class="h2" id="o1"><span class="ln"><span>Fix one thing</span></span><span class="ln"><span>this month.</span></span></h2>
+      <h2 class="h2" id="o2" style="color:var(--hi);margin-top:16px"><span class="ln"><span>Connect the rest</span></span><span class="ln"><span>when you’re ready.</span></span></h2>
+    </div>
+    <div class="mods" id="mods">
+      <div class="mod"><span class="n mono">01</span><div><b>Fix the one thing</b><span>Missed calls, quotes, dispatch</span></div><i class="lk"></i></div>
+      <div class="mod"><span class="n mono">02</span><div><b>Make your tools talk</b><span>QuickBooks, Jobber, phones</span></div><i class="lk"></i></div>
+      <div class="mod"><span class="n mono">03</span><div><b>Run it as one system</b><span>Every yard, unit and crew</span></div></div>
+    </div>
+  </section>
+
+  <!-- S6 · price -->
+  <section class="layer" id="s6">
+    <div class="wrap">
+      <h2 class="h2"><span class="ln"><span>See your price</span></span><span class="ln"><span>in a minute.</span></span></h2>
+      <div class="picks" id="picks"><span class="pick"><i>✓</i>Website</span><span class="pick"><i>✓</i>AI intake</span><span class="pick"><i>✓</i>Quoting</span><span class="pick"><i>✓</i>Dispatch</span><span class="pick"><i>✓</i>Job proof</span></div>
+    </div>
+    <div class="pcard" id="pcard">
+      <p class="pk mono">One-time build</p>
+      <p class="pbig">$<span id="p1">0</span>–<span id="p2">0</span></p>
+      <div class="prow"><div><p class="pk mono">Monthly</p><p class="pmid">$<span id="p3">0</span><small>/mo</small></p></div><div><p class="pk mono">Live in</p><p class="pmid"><span id="p4">0</span><small> weeks</small></p></div></div>
+      <p class="url1 mono">No email needed · serviceroad.ca/quote</p>
+    </div>
+  </section>
+
+  <!-- S7 · end -->
+  <section class="layer" id="s7">
+    <canvas class="plate" id="pClose"></canvas>
+    <div class="layer" id="closeShade" style="background:radial-gradient(60% 46% at 50% 44%,rgba(10,10,11,.72) 0%,rgba(10,10,11,.38) 70%,rgba(10,10,11,.7) 100%)"></div>
+    <div class="endc">
+      <svg id="emark" viewBox="0 0 64 64"><defs><mask id="emk" maskUnits="userSpaceOnUse" x="-8" y="-8" width="80" height="80">
+        <path id="edrop" d="M32 2.5C32 2.5 10.5 29.5 10.5 42.2 10.5 54 20.1 62.5 32 62.5S53.5 54 53.5 42.2C53.5 29.5 32 2.5 32 2.5Z" fill="#fff"/>
+        <g fill="none" stroke="#000" stroke-linecap="round">
+          <path class="ed" d="M32 62V66" stroke-width="1.9"/><path class="ed" d="M32 56.6V58.9" stroke-width="1.5"/><path class="ed" d="M32 52V53.6" stroke-width="1.2"/>
+          <path class="el" d="M20.5 66 30.4 18" stroke-width="2.5"/><path class="el" d="M43.5 66 33.6 18" stroke-width="2.5"/>
+          <path class="eg" d="M23.4 48.4H40.6" stroke-width="1.9"/><path class="eg" d="M25.86 40H38.14" stroke-width="1.3"/><path class="eg" d="M28.13 29H35.87" stroke-width="1.3"/>
+          <path class="eb" d="M25.86 40 35.87 29" stroke-width=".95"/><path class="eb" d="M38.14 40 28.13 29" stroke-width=".95"/><path class="eb" d="M28.13 29 33.6 18" stroke-width=".95"/><path class="eb" d="M35.87 29 30.4 18" stroke-width=".95"/>
+          <path id="epole" d="M32 16V12.6" stroke-width="1.1"/>
+        </g>
+        <rect id="ecrown" x="28.9" y="15.6" width="6.2" height="2.8" rx=".5" fill="#000"/>
+      </mask></defs><rect width="64" height="64" style="fill:var(--copper)" mask="url(#emk)"/></svg>
+      <p class="word" id="eword">Service Road</p>
+      <p class="tag" id="etag">From the first call to the final invoice.</p>
+      <p class="url" id="eurl">serviceroad.ca/quote</p>
+      <p class="ab mono" id="eab">Built in Alberta · Rental · Hauling · Oilfield · Trades</p>
+    </div>
+  </section>
+
+  <div class="bug" id="bug"><svg viewBox="0 0 64 64" class="mark" aria-hidden="true"><defs><mask id="bugm" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path d="M32 2.5C32 2.5 10.5 29.5 10.5 42.2 10.5 54 20.1 62.5 32 62.5S53.5 54 53.5 42.2C53.5 29.5 32 2.5 32 2.5Z" fill="#fff"/><path d="M32 12.6V16" stroke="#000" stroke-width="1.1" stroke-linecap="round"/><rect x="28.9" y="15.6" width="6.2" height="2.8" rx=".5" fill="#000"/><g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 66 30.4 18M43.5 66 33.6 18" stroke-width="2.5"/><path d="M28.13 29H35.87M25.86 40H38.14" stroke-width="1.3"/><path d="M30.4 18 35.87 29M33.6 18 28.13 29M28.13 29 38.14 40M35.87 29 25.86 40" stroke-width=".95"/><path d="M23.4 48.4H40.6" stroke-width="1.9"/><path d="M32 52V53.6" stroke-width="1.2"/><path d="M32 56.6V58.9" stroke-width="1.5"/><path d="M32 62V66" stroke-width="1.9"/></g></mask></defs><rect width="64" height="64" fill="currentColor" mask="url(#bugm)"/></svg><span>Service Road</span></div>
+  <div class="layer grain" id="grain"></div>
+  <div class="layer" id="flash"></div>
+</div>
+<div id="ctl"><button id="play">Play</button><input id="scrub" type="range" min="0" max="30.5" step="0.0333" value="0"><span id="tt">0.00</span></div>
+
+<script src="../assets/vendor/gsap-3.12.5.min.js"></script>
+<script>
+const Q = new URLSearchParams(location.search);
+const FMT = Q.get('f') || '45';
+const DUR = 30.5, BEAT = 0.625, BAR = 2.5;
+const stage = document.getElementById('stage');
+stage.className = 'f' + FMT;
+if (Q.has('render')) document.documentElement.classList.add('render');
+const W = stage.offsetWidth, H = stage.offsetHeight;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+function fit() { if (Q.has('render')) return; const k = Math.min(innerWidth / W, (innerHeight - 40) / H); stage.style.transform = `scale(${k})`; }
+fit(); addEventListener('resize', fit);
+
+/* film grain, baked once */
+(() => { const c = document.createElement('canvas'); c.width = c.height = 220; const x = c.getContext('2d'), d = x.createImageData(220, 220);
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  x.putImageData(d, 0, 0); $('#grain').style.backgroundImage = `url(${c.toDataURL()})`; })();
+
+/* ---------- plates ---------- */
+function plate(canvasSel, dir, n) {
+  const cv = $(canvasSel), cx = cv.getContext('2d'); cv.width = W; cv.height = H;
+  const imgs = [], st = { f: 1, zoom: 1, a: 1, ax: .5 };
+  const get = i => { i = Math.max(1, Math.min(n, Math.round(i))); if (!imgs[i]) { const im = new Image(); im.src = `plates/${dir}/${String(i).padStart(4, '0')}.jpg`; imgs[i] = im; } return imgs[i]; };
+  st.draw = async () => {
+    const im = get(st.f);
+    if (!im.complete) { try { await im.decode(); } catch {} }
+    cx.fillStyle = '#0A0A0B'; cx.fillRect(0, 0, W, H);
+    if (!im.naturalWidth) return;
+    const k = Math.max(W / im.naturalWidth, H / im.naturalHeight) * st.zoom, w = im.naturalWidth * k, h = im.naturalHeight * k;
+    cx.globalAlpha = st.a; cx.drawImage(im, (W - w) * st.ax, (H - h) / 2, w, h); cx.globalAlpha = 1;
+  };
+  st.preload = () => Promise.all(Array.from({ length: n }, (_, i) => get(i + 1).decode().catch(() => {})));
+  return st;
+}
+const pOpen = plate('#pOpen', 'open', 150), pClose = plate('#pClose', 'close', 150);
+// 16:9: frame the truck on the right third so the headline has clean dark road to sit on
+const OZ = FMT === '169' ? 1.22 : 1; if (FMT === '169') pOpen.ax = 0;
+
+/* ---------- S4 world layout ---------- */
+const STN = [[600, 700], [1500, 520], [2450, 760], [2900, 1500], [1950, 1700], [1000, 1560]];
+STN.forEach(([x, y], i) => { const e = $('#st' + (i + 1)); e.style.left = x + 'px'; e.style.top = y + 'px'; });
+// the road: a smooth line through every station
+(() => { const P = [[200, 640], ...STN, [600, 1700]]; let d = `M${P[0][0]} ${P[0][1]}`;
+  for (let i = 0; i < P.length - 1; i++) { const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${p2[0]} ${p2[1]}`; }
+  $('#rpath').setAttribute('d', d); $('#rdraw').setAttribute('d', d); })();
+const rp = $('#rdraw'), RL = rp.getTotalLength();
+rp.style.strokeDasharray = RL;
+// length along the road at each station
+const STL = STN.map(([x, y]) => { let best = 0, bd = 1e9; for (let l = 0; l <= RL; l += 8) { const p = rp.getPointAtLength(l), d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = l; } } return best; });
+
+/* calendar */
+(() => { const days = [['Mon', 17], ['Tue', 18], ['Wed', 19], ['Thu', 20], ['Fri', 21]]; let h = '<span></span>' + days.map(d => `<span class="d mono">${d[0]}<b>${d[1]}</b></span>`).join('');
+  ['7 am', '8', '9', '10', '11'].forEach(t => { h += `<span class="h mono">${t}</span>` + '<span class="c"></span>'.repeat(5); });
+  $('#cal').innerHTML = h + `<div class="blk" style="left:calc(70px + 0*(100% - 70px)/5 + 6px);width:calc((100% - 70px)/5 - 12px);top:118px;height:116px">Hauling<br>Unit 108</div>
+  <div class="blk" style="left:calc(70px + 2*(100% - 70px)/5 + 6px);width:calc((100% - 70px)/5 - 12px);top:182px;height:180px">Swap<br>Unit 311</div>
+  <div class="blk" style="left:calc(70px + 4*(100% - 70px)/5 + 6px);width:calc((100% - 70px)/5 - 12px);top:118px;height:116px">Pickup<br>Unit 087</div>
+  <div class="blk hot" id="blk" style="left:calc(70px + 1*(100% - 70px)/5 + 6px);width:calc((100% - 70px)/5 - 12px);top:56px;height:116px"><b>Ridgeline</b>Unit 214<br>7–9 am</div>`; })();
+
+/* site photo: painted procedurally (bin on gravel at dawn) */
+(() => { const c = $('#photo'), x = c.getContext('2d'), w = c.width, h = c.height;
+  let g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#9FB0BE'); g.addColorStop(.45, '#E7C9A4'); g.addColorStop(.46, '#6E655A'); g.addColorStop(1, '#3B352F'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  let s = 3; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(${r() > .5 ? 255 : 0},${r() > .5 ? 240 : 0},${r() > .5 ? 220 : 0},${r() * .08})`; x.fillRect(r() * w, h * .46 + r() * h * .54, 3, 2); }
+  x.fillStyle = '#2E3B44'; x.fillRect(40, 238, 140, 30); x.fillRect(470, 230, 130, 40);
+  // bin
+  x.save(); x.translate(120, 280); x.fillStyle = '#B8743F'; x.beginPath(); x.moveTo(0, 40); x.lineTo(380, 40); x.lineTo(410, 190); x.lineTo(-20, 190); x.closePath(); x.fill();
+  x.fillStyle = 'rgba(0,0,0,.25)'; for (let i = 0; i < 6; i++) x.fillRect(30 + i * 62, 50, 10, 135);
+  x.fillStyle = '#8E5830'; x.fillRect(-20, 182, 430, 12); x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(-30, 194, 450, 18);
+  x.fillStyle = '#F1EDE6'; x.font = '600 28px Geist, sans-serif'; x.fillText('20 YD · 214', 120, 125); x.restore(); })();
+
+/* ---------- timeline ---------- */
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out', duration: .9 } });
+const lines = sel => $$(sel + ' .ln>span');
+const showSec = (sel, a, b) => { tl.set(sel, { autoAlpha: 1 }, a); if (b != null) tl.set(sel, { autoAlpha: 0 }, b); };
+// counters step on whole frames (not motion-blur subframes), so digits never ghost
+const E3 = gsap.parseEase('power3.out');
+const count = (el, to, at, dur, fmt) => { const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: 1, duration: dur, ease: 'none', immediateRender: false, onUpdate: () => {
+  const q = Math.round(tl.time() * 30) / 30, pr = Math.min(1, Math.max(0, (q - at) / dur)); $(el).textContent = fmt(to * E3(pr)); } }, at); };
+const fmtN = v => Math.round(v).toLocaleString('en-CA');
+
+gsap.set('section', { autoAlpha: 0 });
+gsap.set('.ln>span', { yPercent: 112 });
+
+/* ===== S1 0–5.0 ===== */
+showSec('#s1', 0, 5.0);
+tl.fromTo(pOpen, { f: 1 }, { f: 150, duration: 5.0, ease: 'none' }, 0);
+tl.fromTo(pOpen, { zoom: OZ }, { zoom: OZ * 1.06, duration: 5.0, ease: 'none' }, 0);
+tl.fromTo('#s1 .vig', { opacity: 1 }, { opacity: 1 }, 0);
+tl.fromTo('#k1', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .8 }, BEAT * 1);
+tl.to(lines('#s1'), { yPercent: 0, stagger: BEAT, duration: 1.1 }, BEAT * 2);
+tl.fromTo('#call', { autoAlpha: 0, y: 120, scale: .96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1 }, BEAT * 5);
+$$('#call .ring').forEach((r, i) => tl.fromTo(r, { scale: 1, opacity: .9 }, { scale: 1.9, opacity: 0, duration: 1.1, ease: 'power2.out', repeat: 1 }, BEAT * 5.5 + i * .55));
+tl.to('#call', { x: 0, keyframes: [{ x: -6, duration: .05 }, { x: 6, duration: .05 }, { x: -4, duration: .05 }, { x: 0, duration: .05 }], ease: 'none' }, BEAT * 6);
+tl.to('#call', { keyframes: [{ x: -6, duration: .05 }, { x: 6, duration: .05 }, { x: -4, duration: .05 }, { x: 0, duration: .05 }], ease: 'none' }, BEAT * 7);
+
+/* ===== S2 5.0–7.5 ===== */
+showSec('#s2', 5.0, 7.5);
+tl.fromTo('#s2', { scale: 1.04 }, { scale: 1, duration: 2.5, ease: 'power1.out' }, 5.0);
+tl.to(lines('#s2'), { yPercent: 0, stagger: .12, duration: .9 }, 5.05);
+const NT = $$('#pile .nt'), NH = FMT === '169' ? 104 : 108;
+NT.forEach((n, i) => {
+  const at = 5.25 + i * (BEAT / 2.2);
+  tl.fromTo(n, { autoAlpha: 0, y: -120, rotateX: -55, scale: .9 }, { autoAlpha: 1, y: i * NH, rotateX: 0, scale: 1, duration: .55, ease: 'back.out(1.4)' }, at);
+  NT.slice(0, i).forEach((p, j) => tl.to(p, { scale: 1 - (i - j) * .015, duration: .3, ease: 'power2.out' }, at));
+});
+
+tl.to(NT, { filter: 'grayscale(1) brightness(.6)', duration: .5, ease: 'power2.out', stagger: .03 }, 7.1);
+
+/* ===== S3 7.5–10.0 ===== */
+showSec('#s3', 7.5, 10.0);
+tl.to(lines('#s3'), { yPercent: 0, stagger: BEAT, duration: .9 }, 7.55);
+tl.fromTo('#s3 .cost', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .6 }, 8.75);
+count('#lost', 480, 8.75, .9, fmtN);
+tl.fromTo('#s3 .sub', { autoAlpha: 0 }, { autoAlpha: 1, duration: .6 }, 9.2);
+
+/* ===== S4 10.0–20.0 · the road ===== */
+showSec('#s4', 10.0, 20.0);
+tl.fromTo('#s4', { clipPath: 'circle(0% at 50% 60%)' }, { clipPath: 'circle(150% at 50% 60%)', duration: .9, ease: 'power3.inOut' }, 9.85);
+tl.to(lines('#t4'), { yPercent: 0, stagger: .12, duration: .9 }, 10.15);
+tl.to('#t4', { autoAlpha: 0, y: -30, duration: .4, ease: 'power2.in' }, 11.15);
+tl.fromTo('#hud', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: .8 }, 10.9);
+
+// camera: zoom per format so a station fills ~75% of the width
+const ZK = { 45: 1.02, 916: 1.22, 169: 1.0 }[FMT];
+const cam = { x: 1700, y: 1150, s: .34 * ZK, rx: 0, rz: 0, road: 0 };
+const ST_T = [11.25, 12.75, 14.25, 15.75, 17.25, 18.6];     // arrive at each station
+const camAt = (i, at, dur = .95) => {
+  const [x, y] = STN[i];
+  tl.to(cam, { x, y: y + (FMT === '169' ? 40 : 10), s: .93 * ZK, rx: 24, rz: i % 2 ? 6 : -6, duration: dur, ease: 'power3.inOut' }, at - dur * .75);
+};
+// opening move: from the overview, tilt down onto the canvas
+tl.fromTo(cam, { x: 1750, y: 1200, s: .36 * ZK, rx: 0, rz: 0 }, { x: 1750, y: 1200, s: .36 * ZK, rx: 0, rz: 0, duration: .01 }, 10.0);
+ST_T.forEach((t, i) => camAt(i, t, i === 0 ? 1.1 : .95));
+// pull back to reveal the whole road
+tl.to(cam, { x: 1750, y: 1260, s: .33 * ZK * (FMT === '916' ? .9 : 1), rx: 18, rz: 0, duration: 1.0, ease: 'power3.inOut' }, 19.1);
+tl.to('#hud', { autoAlpha: 0, y: 30, duration: .4, ease: 'power2.in' }, 19.1);
+tl.to(lines('#cap'), { yPercent: 0, stagger: .1, duration: .8 }, 19.3);
+// token travels the road, stopping at each station
+tl.fromTo(cam, { road: STL[0] - 500 }, { road: STL[0], duration: 1.1, ease: 'power2.inOut' }, 10.4);
+ST_T.slice(1).forEach((t, i) => tl.to(cam, { road: STL[i + 1], duration: .95, ease: 'power3.inOut' }, t - .75));
+tl.to(cam, { road: RL, duration: .9, ease: 'power2.inOut' }, 19.1);
+
+// station 1 · chat
+tl.fromTo('#b1', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .5 }, 11.25);
+tl.fromTo('#typ', { autoAlpha: 0 }, { autoAlpha: 1, duration: .15 }, 11.7);
+tl.to('#typ i', { y: -7, duration: .18, stagger: .07, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 11.7);
+tl.to('#typ', { autoAlpha: 0, duration: .1 }, 12.2);
+tl.fromTo('#b2', { autoAlpha: 0, y: 24, scale: .96 }, { autoAlpha: 1, y: 0, scale: 1, duration: .5, transformOrigin: '100% 100%' }, 12.2);
+tl.fromTo('#chip', { autoAlpha: 0, x: 20 }, { autoAlpha: 1, x: 0, duration: .5 }, 12.45);
+// station 2 · fields type themselves
+$$('#st2 .v').forEach((v, i) => {
+  const text = v.dataset.t, at = 12.8 + i * .26, o = { n: 0 };
+  tl.fromTo(o, { n: 0 }, { n: text.length, duration: .3, ease: 'none', immediateRender: false, onUpdate: () => { v.innerHTML = text.slice(0, Math.round(o.n)) + (o.n < text.length ? '<i class="cur"></i>' : ''); } }, at);
+  tl.fromTo(v.parentNode.querySelector('.conf'), { autoAlpha: 0, scale: .7 }, { autoAlpha: 1, scale: 1, duration: .4, ease: 'back.out(2)' }, at + .3);
+});
+tl.fromTo('#ai', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .5 }, 14.0);
+// station 3 · slot drops in
+tl.fromTo('#blk', { autoAlpha: 0, y: -60, scale: 1.08 }, { autoAlpha: 1, y: 0, scale: 1, duration: .6, ease: 'back.out(1.6)' }, 14.45);
+// station 4 · route draws, driver moves, runs confirm
+const route = $('#route'), RLn = route.getTotalLength(); route.style.strokeDasharray = RLn;
+const drv = { l: 0 };
+tl.fromTo(route, { strokeDashoffset: RLn }, { strokeDashoffset: 0, duration: .9, ease: 'power2.inOut' }, 15.6);
+tl.fromTo(drv, { l: 0 }, { l: RLn, duration: 1.3, ease: 'power1.inOut' }, 15.75);
+$$('#runs i').forEach((r, i) => tl.set(r, { className: '' }, 0) && tl.call(() => {}, [], 0));
+const RUN_T = 15.9;
+count('#conf8', 8, RUN_T, .9, v => String(Math.round(v)));
+// station 5 · shutter, then signature
+tl.fromTo('#pflash', { opacity: .95 }, { opacity: 0, duration: .5, ease: 'power2.out' }, 17.25);
+tl.fromTo('#photo', { scale: 1.15 }, { scale: 1, duration: .8, ease: 'expo.out' }, 17.25);
+const sig = $('#sigp'), SL = sig.getTotalLength(); sig.style.strokeDasharray = SL;
+tl.fromTo(sig, { strokeDashoffset: SL }, { strokeDashoffset: 0, duration: .7, ease: 'power1.inOut' }, 17.5);
+tl.fromTo('#st5 .stamp .chip', { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, stagger: .06, duration: .4 }, 17.7);
+// station 6 · total, sync, paid
+count('#itot', 504, 18.6, .6, v => v.toFixed(2));
+tl.fromTo('#sync', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .5 }, 18.75);
+tl.fromTo('#paid', { autoAlpha: 0, scale: 2.2, rotate: -14 }, { autoAlpha: 1, scale: 1, rotate: -8, duration: .45, ease: 'back.out(2.2)' }, 19.0);
+
+/* ===== S5 20.0–22.5 ===== */
+showSec('#s5', 20.0, 22.5);
+tl.fromTo('#s5', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .6, ease: 'power3.inOut' }, 19.85);
+tl.to(lines('#o1'), { yPercent: 0, stagger: .1, duration: .8 }, 20.1);
+tl.to(lines('#o2'), { yPercent: 0, stagger: .1, duration: .8 }, 21.0);
+const MODS = $$('#mods .mod');
+tl.fromTo(MODS, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, stagger: .1, duration: .7 }, 20.3);
+tl.fromTo($$('#mods .lk'), { scale: 0 }, { scale: 1, stagger: .25, duration: .35, ease: 'power2.out' }, 21.3);
+
+/* ===== S6 22.5–25.0 ===== */
+showSec('#s6', 22.5, 25.0);
+tl.fromTo('#s6', { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .6, ease: 'power3.inOut' }, 22.35);
+tl.to(lines('#s6'), { yPercent: 0, stagger: .1, duration: .8 }, 22.6);
+tl.fromTo('#picks .pick', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, stagger: .05, duration: .5 }, 22.8);
+tl.fromTo('#pcard', { autoAlpha: 0, y: 80, rotateX: 18 }, { autoAlpha: 1, y: 0, rotateX: 0, duration: .9, transformPerspective: 1600 }, 23.1);
+count('#p1', 11500, 23.6, 1.1, fmtN); count('#p2', 24000, 23.6, 1.1, fmtN);
+count('#p3', 700, 23.7, 1.1, v => `${Math.round(v * 3 / 7)}–${Math.round(v)}`);
+count('#p4', 12, 23.8, .9, v => `${Math.round(v * 7 / 12)}–${Math.round(v)}`);
+
+/* ===== S7 25.0–30.5 ===== */
+showSec('#s7', 25.0);
+tl.fromTo('#s7', { opacity: 0 }, { opacity: 1, duration: .5, ease: 'power2.out' }, 24.9);
+tl.fromTo(pClose, { f: 1 }, { f: 150, duration: 5.5, ease: 'none' }, 25.0);
+tl.to('#bug', { autoAlpha: 0, duration: .4 }, 25.0);
+/* end mark: the drop lands, then the derrick is built out of it bottom-up and the road runs off the bottom */
+const drawIn = (els, at, dur, stag, ease = 'power3.inOut') => {
+  els.forEach(e => { const L = e.getTotalLength(); e.style.strokeDasharray = L; e.style.strokeDashoffset = L; });
+  tl.fromTo(els, { strokeDashoffset: i => els[i].getTotalLength() }, { strokeDashoffset: 0, duration: dur, stagger: stag, ease, immediateRender: false }, at); };
+tl.fromTo('#emark', { scale: 1.3, y: 36 }, { scale: 1, y: 0, duration: 1.6, ease: 'expo.out' }, 25.2);
+tl.fromTo('#edrop', { scale: .12, svgOrigin: '32 46' }, { scale: 1, svgOrigin: '32 46', duration: .85, ease: 'back.out(1.5)' }, 25.2);
+drawIn([...document.querySelectorAll('#emark .ed')], 25.55, .22, .09, 'power2.out');
+drawIn([...document.querySelectorAll('#emark .el')], 25.6, .75, 0);
+drawIn([...document.querySelectorAll('#emark .eg')], 25.85, .32, .1, 'power2.out');
+drawIn([...document.querySelectorAll('#emark .eb')], 25.95, .3, .07, 'power2.out');
+tl.fromTo('#ecrown', { scale: 0, svgOrigin: '32 17' }, { scale: 1, svgOrigin: '32 17', duration: .4, ease: 'back.out(2.2)' }, 26.2);
+drawIn([document.getElementById('epole')], 26.32, .25, 0, 'power2.out');
+tl.fromTo('#eword', { autoAlpha: 0, y: 30, letterSpacing: '.02em' }, { autoAlpha: 1, y: 0, letterSpacing: '-.04em', duration: 1.1 }, 26.25);
+tl.fromTo('#etag', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0 }, 26.9);
+tl.fromTo('#eurl', { autoAlpha: 0, y: 24, scale: .94 }, { autoAlpha: 1, y: 0, scale: 1, ease: 'back.out(1.6)' }, 27.5);
+tl.fromTo('#eab', { autoAlpha: 0 }, { autoAlpha: 1, duration: .8 }, 28.1);
+tl.to({}, { duration: .01 }, DUR);
+
+/* ---------- per-frame state (pure function of t) ---------- */
+const railLis = $$('#hud li'), RAIL_T = [11.25, 14.45, 15.75, 17.25, 18.6, 19.0];
+const runs = $$('#runs i'), picks = $$('#picks .pick');
+const world = $('#world'), tok = $('#tok'), tokr = $('#tokr'), drvEl = $('#drv'), msvg = $('#msvg');
+function states(t) {
+  // camera
+  world.style.transform = `translate(${W / 2}px,${H * (FMT === '169' ? .5 : .5)}px) rotateX(${cam.rx}deg) rotateZ(${cam.rz}deg) scale(${cam.s}) translate(${-cam.x}px,${-cam.y}px)`;
+  // road + token
+  const l = Math.max(0, Math.min(RL, cam.road)); rp.style.strokeDashoffset = RL - l;
+  const p = rp.getPointAtLength(l); tok.setAttribute('cx', p.x); tok.setAttribute('cy', p.y);
+  const ph = (t * 1.6) % 1; tokr.setAttribute('cx', p.x); tokr.setAttribute('cy', p.y); tokr.setAttribute('r', 16 + ph * 34); tokr.style.opacity = 1 - ph;
+  // depth of field: stations away from the camera soften
+  STN.forEach(([x, y], i) => { const d = Math.hypot(x - cam.x, y - cam.y); const b = Math.max(0, Math.min(10, (d - 500) / 120)) * (cam.s > .6 ? 1 : .15);
+    $('#st' + (i + 1)).style.filter = b > .2 ? `blur(${b.toFixed(1)}px)` : 'none'; });
+  // driver on the route
+  const dp = route.getPointAtLength(drv.l), r = msvg.getBoundingClientRect ? 1 : 1;
+  drvEl.style.transform = `translate(${dp.x / 690 * 100}%,0)`; drvEl.style.left = (dp.x / 690 * 100) + '%'; drvEl.style.top = (dp.y / 420 * 100) + '%'; drvEl.style.transform = 'none';
+  // rail + HUD
+  let on = -1; RAIL_T.forEach((rt, i) => { railLis[i].classList.toggle('on', t >= rt); if (t >= rt) on = i; });
+  $('#fill').style.width = on < 0 ? '0' : `calc(${(on / 5) * 100}% - ${on === 5 ? 20 : 0}px)`;
+  runs.forEach((e, i) => e.classList.toggle('ok', t >= RUN_T + i * .11));
+  // offer modules light up in order
+  MODS.forEach((m, i) => m.classList.toggle('on', t >= 21.2 + i * .25));
+  // picks
+  [0, 1, 2].forEach((k, i) => picks[k].classList.toggle('on', t >= 23.0 + i * .18));
+  // bug colour on paper scenes
+  $('#bug').classList.toggle('dark', (t >= 10.3 && t < 20.0) || (t >= 22.6 && t < 25.0));
+  $('#bug').style.opacity = t < 25 ? '' : 0;
+}
+window.DUR = DUR; window.FPS = 30;
+window.seek = async t => { tl.seek(t, false); states(t); if (t < 5.05) await pOpen.draw(); if (t >= 24.85) await pClose.draw(); };
+window.ready = (async () => { await document.fonts.ready; await Promise.all([pOpen.preload(), pClose.preload()]); await window.seek(0); return true; })();
+
+const sc = $('#scrub'), tt = $('#tt'); let playing = false, t0 = 0, tStart = 0;
+sc.oninput = () => { playing = false; seek(+sc.value); tt.textContent = (+sc.value).toFixed(2); };
+$('#play').onclick = () => { playing = !playing; tStart = performance.now(); t0 = +sc.value >= DUR - .05 ? 0 : +sc.value; if (playing) loop(); };
+function loop() { if (!playing) return; const t = t0 + (performance.now() - tStart) / 1000; if (t > DUR) { playing = false; return; } sc.value = t; tt.textContent = t.toFixed(2); seek(t).then(() => requestAnimationFrame(loop)); }
+if (Q.has('t')) ready.then(() => { sc.value = +Q.get('t'); seek(+Q.get('t')); });
+</script>
+</body></html>

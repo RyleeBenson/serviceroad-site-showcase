@@ -1,0 +1,46 @@
+/* Service Road · the job chapter, rendered (storyboard 2.1-2.6).
+   Text column left (top band on a phone); renders live only in the scene area. Scroll picks the step,
+   the step's shot then plays to the end on its own, and every rest frame carries the live screen. */
+#job{position:relative;height:700vh;background:var(--bg)}
+#job .j-pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:38fr 62fr;overflow:hidden}
+#job .j-txt{position:relative;z-index:2;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:64px clamp(24px,4vw,64px) 0 max(24px,6vw)}
+#job .j-label{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--copper-hi);margin:0 0 18px}
+#job .j-prog{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 10px;max-width:420px}
+#job .j-prog span{height:3px;border-radius:2px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+#job .j-prog span::after{content:"";position:absolute;inset:0;background:var(--copper-hi);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+#job .j-prog span.on::after{transform:none}
+#job .j-names{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:420px;margin:0 0 30px;font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+#job .j-names span.on{color:var(--muted)}
+#job .j-caps{position:relative;min-height:280px}
+#job .j-cap{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(10px);transition:opacity .25s ease,transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+#job .j-cap.on{opacity:1;transform:none;pointer-events:auto}
+#job .j-cap .n{display:block;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+#job .j-cap h2{margin:0;font-size:clamp(32px,3.4vw,52px);line-height:1.02;letter-spacing:-.04em;font-weight:600;text-wrap:balance;color:var(--text)}
+#job .j-cap h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--copper-hi);letter-spacing:-.01em}
+#job .j-cap p{margin:20px 0 0;font-size:clamp(16px,1.2vw,19px);line-height:1.55;color:var(--muted);max-width:30em}
+#job .j-scene{position:relative;overflow:hidden;background:#050505}
+/* desktop: the fixed nav (bottom ~80px) never sits over the render, so the scene is a framed panel below it */
+@media (min-width:901px){
+  #job .j-pin{padding:88px 16px 16px 0;background:var(--bg)}
+  #job .j-txt{padding-top:0}
+  #job .j-scene{border-radius:20px;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+}
+#job .j-scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#job .j-live{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;opacity:0;pointer-events:none}
+#job .j-live.on{opacity:1;transition:opacity .16s linear}
+#job .j-live iframe{border:0;display:block;background:#000}
+/* the close: one still line after the chapter */
+.job-end{padding:clamp(96px,14vh,160px) 24px;text-align:center;background:var(--bg)}
+.job-end h2{margin:0;font-size:clamp(36px,4.6vw,68px);line-height:1;letter-spacing:-.04em;font-weight:600}
+.job-end p{margin:20px auto 0;max-width:32em;color:var(--muted);font-size:clamp(16px,1.3vw,19px);line-height:1.55}
+@media (max-width:900px){
+  #job .j-pin{grid-template-columns:1fr;grid-template-rows:44fr 56fr}
+  #job .j-txt{justify-content:flex-end;padding:72px 20px 16px}
+  #job .j-label{margin-bottom:10px;font-size:11px}
+  #job .j-names{display:none}
+  #job .j-prog{margin-bottom:14px}
+  #job .j-caps{min-height:160px}
+  #job .j-cap .n{margin-bottom:8px;font-size:11px}
+  #job .j-cap h2{font-size:clamp(26px,7.2vw,36px)}
+  #job .j-cap p{margin-top:10px;font-size:15px;line-height:1.45}
+}

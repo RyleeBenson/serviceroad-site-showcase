@@ -1,0 +1,99 @@
+/* ---------- Service Road scene kit: film frame, controls, shared primitives ---------- */
+.film{--amber:#E3A33B;--ok:#7FB28A;--panel:#121316;--panel-2:#18191D;--hair:rgba(241,237,230,.09);--hair-2:rgba(241,237,230,.16)}
+.film-frame{position:relative;border-radius:22px;overflow:hidden;background:#0B0C0E;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 40px 80px -30px rgba(10,10,11,.55),0 18px 40px -20px rgba(10,10,11,.35);isolation:isolate}
+.film-view{position:relative;width:100%;overflow:hidden}
+.film-stage{position:absolute;left:0;top:0;transform-origin:0 0;font-family:var(--sans);color:var(--light);-webkit-font-smoothing:antialiased}
+.film-stage .k-cam{position:absolute;inset:0;will-change:transform;
+  background:radial-gradient(120% 90% at 50% 0%,#15161A 0%,#0B0C0E 60%);}
+.film-stage .k-cam::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(241,237,230,.07) 1px,transparent 1.2px);background-size:22px 22px;pointer-events:none}
+.film-stage svg.flows{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+.fl-base{fill:none;stroke:rgba(217,162,115,.14);stroke-width:1.5}
+.fl-line{fill:none;stroke:var(--copper);stroke-width:1.5;stroke-linecap:round}
+.fl-pulse{fill:none;stroke:#FFD2A6;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,190,130,.9))}
+
+/* phase chip (top-left of the frame, outside the scaled stage so it stays crisp) */
+.film-phase{position:absolute;left:16px;top:16px;z-index:5;display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 10px;border-radius:999px;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;background:rgba(20,21,24,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);color:var(--light-muted)}
+.film-phase i{width:7px;height:7px;border-radius:50%;background:#8A857D;transition:background .4s,box-shadow .4s}
+.film-phase em{font-style:normal;display:none}
+.film[data-phase="b"] .film-phase .pb,.film[data-phase="a"] .film-phase .pa{display:inline}
+.film[data-phase="a"] .film-phase{color:var(--copper-hi);border-color:rgba(217,162,115,.4)}
+.film[data-phase="a"] .film-phase i{background:var(--copper-hi);box-shadow:0 0 10px var(--copper-hi)}
+
+/* caption + controls under the frame */
+.film-bar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;margin-top:18px;min-height:56px}
+.film-cap{margin:0;font-size:clamp(19px,2vw,26px);line-height:1.25;letter-spacing:-.02em;font-weight:500;color:var(--text);max-width:34ch}
+.film-cap.in{animation:capIn .5s var(--ease) both}
+@keyframes capIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.film-ctl{display:flex;align-items:center;gap:14px}
+.film-dots{display:flex;gap:6px;align-items:center}
+.film-dots i{width:6px;height:6px;border-radius:50%;background:rgba(10,10,11,.18);transition:background .3s,width .3s}
+.film-dots i[data-ph="a"]{background:rgba(184,116,63,.25)}
+.film-dots i.done{background:rgba(10,10,11,.45)}
+.film-dots i[data-ph="a"].done{background:var(--copper)}
+.film-dots i.on{width:20px;border-radius:4px;background:var(--text)}
+.film-dots i[data-ph="a"].on{background:var(--copper)}
+.film-dots i.gap{margin-left:10px}
+.film-play{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text);background:transparent;border:1px solid var(--line-2);border-radius:999px;padding:9px 14px;cursor:pointer;min-width:84px;transition:border-color .2s,background .2s}
+.film-play:hover{border-color:var(--copper)}
+.film.ended .film-play{background:var(--text);color:var(--paper);border-color:var(--text)}
+.film-prog{height:2px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:14px}
+.film-prog span{display:block;height:100%;background:var(--copper);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:720px){
+  .film-frame{border-radius:16px}
+  .film-bar{grid-template-columns:1fr;gap:12px}
+  .film-ctl{justify-content:space-between}
+  .film-phase{left:10px;top:10px;font-size:9.5px;padding:6px 10px 6px 8px}
+}
+
+/* ---------- shared primitives (stage units) ---------- */
+/* reset the journey demo's global .chip / .bub / .fld so scenes start clean */
+.film-stage .chip,.film-stage .bub,.film-stage .fld{position:relative;opacity:1;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border:0;transform:none}
+.film-stage .fld{display:block}
+.film-stage .card{position:absolute;border-radius:14px;overflow:hidden}
+.film-stage .f{position:absolute;inset:0}
+.film-stage .f-a{opacity:0}
+.film-stage .mono{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.film-stage .chip{display:inline-flex;align-items:center;gap:5px;font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.film-stage .chip.amber{color:#1a1206;background:var(--amber)}
+.film-stage .chip.cu{color:#1a1006;background:var(--copper-hi)}
+.film-stage .chip.ok{color:#0d1a10;background:var(--ok)}
+.film-stage .chip.ghost{color:var(--light-muted);border:1px solid var(--hair-2)}
+.film-stage .glow{position:absolute;inset:0;border-radius:inherit;border:1.5px solid var(--copper-hi);box-shadow:0 0 0 4px rgba(217,162,115,.1),0 0 40px -6px rgba(217,162,115,.55);opacity:0;pointer-events:none;z-index:4}
+.film-stage .bub{max-width:88%;padding:8px 11px;border-radius:14px;font-size:12.5px;line-height:1.35}
+.film-stage .bub.in{background:#2A2B30;color:#EDEAE4;border-bottom-left-radius:4px}
+.film-stage .bub.out{background:var(--copper);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.film-stage .caret{display:inline-block;width:1.5px;height:1em;background:currentColor;vertical-align:-2px;margin-left:1px;animation:kitBlink 1s steps(1) infinite}
+@keyframes kitBlink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.film-cap.in{animation:none}.film-stage .caret{animation:none}}
+
+/* ---------- paths: segmented control + one film at a time ---------- */
+.paths-ui{margin-top:clamp(40px,6vh,64px)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;border-radius:16px;background:rgba(10,10,11,.05);border:1px solid var(--line);max-width:880px;margin:0 auto 22px}
+.seg button{position:relative;display:flex;align-items:center;gap:10px;justify-content:center;padding:14px 12px;border:0;border-radius:11px;background:transparent;color:var(--muted);font:500 15px var(--sans);letter-spacing:-.01em;cursor:pointer;overflow:hidden;transition:background .25s,color .25s,box-shadow .25s}
+.seg button b{font:500 11px var(--mono);letter-spacing:.08em;color:inherit;opacity:.7}
+.seg button:hover{color:var(--text)}
+.seg button[aria-selected="true"]{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(10,10,11,.06),0 6px 16px -8px rgba(10,10,11,.25)}
+.seg button[aria-selected="true"] b{color:var(--copper);opacity:1}
+.seg-bar{position:absolute;left:12px;right:12px;bottom:5px;height:2px;border-radius:2px;background:var(--copper);transform-origin:0 50%;transform:scaleX(0);opacity:0;transition:opacity .3s}
+.seg button[aria-selected="true"] .seg-bar{opacity:1}
+.pp-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:8px 40px;align-items:baseline;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.pp-copy .label{margin:0}
+.pp-copy h3{margin:0;font-size:22px;font-weight:500;letter-spacing:-.02em;grid-column:1;grid-row:2}
+.pp-copy p:not(.label){margin:0;color:var(--muted);grid-column:2;grid-row:1/3;max-width:52ch}
+.pp-copy .text-link{grid-column:3;grid-row:1/3;white-space:nowrap}
+.pp-hold{position:relative;border-radius:22px;overflow:hidden;background:#0E0F11}
+.pp-hold .tier-media{max-width:560px;margin:0 auto}
+.pp-soon{position:absolute;left:16px;top:16px;margin:0;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--light-muted)}
+.film-next{display:none;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--copper);background:transparent;border:0;cursor:pointer;padding:9px 4px}
+.film.ended .film-next{display:inline-block;animation:capIn .5s var(--ease) both}
+@media (max-width:720px){
+  .seg{grid-template-columns:1fr;gap:4px;margin-bottom:16px}
+  .seg button{justify-content:flex-start;padding:12px 14px;font-size:14.5px}
+  .seg button:not([aria-selected="true"]){padding:9px 14px}
+  .pp-copy{grid-template-columns:1fr;margin-top:24px;padding-top:18px}
+  .pp-copy h3,.pp-copy p:not(.label),.pp-copy .text-link{grid-column:1;grid-row:auto}
+}
+
+/* solution pages: a film sits full width under the copy */
+.sol-solution:has(.film){grid-template-columns:1fr;gap:40px}
+.sol-demo .film{width:100%}

@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+dist/
+.wrangler/
+render/assets/
+render/out/
+.claude/
+ad/out/
+ad/plates/
+.superpowers/
+render/__pycache__/
+render/fcp/export/
+render/fcp/media/

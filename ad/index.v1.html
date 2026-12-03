@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Service Road · 30s ad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{--ink:#0A0A0B;--panel:#141518;--paper:#F4F2EE;--paper-2:#ECE9E3;--text:#16171A;--muted:#6E6A64;--light:#F1EDE6;--lm:#A39E96;--copper:#B8743F;--hi:#D9A273;--line:rgba(10,10,11,.12);
+  --sans:"Geist",ui-sans-serif,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;height:100%;overflow:hidden}
+body{display:grid;place-items:center;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+#stage{position:relative;overflow:hidden;background:var(--ink);color:var(--light);transform-origin:center}
+.f45{width:1080px;height:1350px}.f916{width:1080px;height:1920px}.f169{width:1920px;height:1080px}
+.layer{position:absolute;inset:0}
+.mono{font-family:var(--mono);font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+
+/* hero film */
+#hero{position:absolute;inset:0;width:100%;height:100%}
+.shade{background:linear-gradient(180deg,rgba(10,10,11,.25) 0%,rgba(10,10,11,0) 30%,rgba(10,10,11,.35) 55%,rgba(10,10,11,.88) 100%)}
+.f169 .shade{background:linear-gradient(90deg,rgba(10,10,11,.86) 0%,rgba(10,10,11,.5) 45%,rgba(10,10,11,.1) 75%),linear-gradient(180deg,transparent 60%,rgba(10,10,11,.5))}
+.brandbug{position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:14px;font-size:30px;font-weight:600;letter-spacing:-.01em;z-index:20}
+.mark{width:40px;height:40px;fill:none;stroke:var(--copper);stroke-width:2.6;stroke-linecap:round}
+.on-paper .brandbug{color:var(--text)}
+
+/* type */
+.hook{position:absolute;left:72px;right:72px;bottom:150px}
+.f916 .hook{bottom:260px}
+.f169 .hook{left:110px;right:auto;width:940px;bottom:auto;top:50%;transform:translateY(-50%)}
+.h1{font-size:104px;line-height:1;letter-spacing:-.045em;font-weight:400}
+.f169 .h1{font-size:96px}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}
+.ln>span{display:block;will-change:transform}
+.t2{font-size:52px;line-height:1.12;letter-spacing:-.03em;color:var(--light);max-width:16ch}
+.t2 b{font-weight:400;color:var(--hi)}
+
+/* pains */
+.pains{position:absolute;left:72px;right:72px;top:150px;display:flex;flex-direction:column;gap:22px}
+.f916 .pains{top:300px;gap:28px}
+.f169 .pains{left:auto;right:110px;top:50%;transform:translateY(-50%);width:640px}
+.tile{display:flex;align-items:center;gap:24px;padding:26px 30px;border-radius:24px;background:rgba(20,21,24,.82);border:1px solid rgba(241,237,230,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.tile .ic{flex:none;width:72px;height:72px;border-radius:18px;display:grid;place-items:center;background:rgba(241,237,230,.06);font-size:34px}
+.tile .ic svg{width:36px;height:36px;fill:none;stroke:var(--light);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile b{display:block;font-size:30px;font-weight:500;letter-spacing:-.015em}
+.tile span{display:block;font-size:24px;color:var(--lm);margin-top:4px}
+.tile .q{margin-left:auto;font-size:44px;color:var(--hi);opacity:0;font-weight:300}
+.tile.red .ic{background:rgba(214,92,64,.16)}.tile.red .ic svg{stroke:#E8836A}
+
+/* loss */
+.loss{position:absolute;left:72px;right:72px;bottom:150px}
+.f916 .loss{bottom:300px}
+.f169 .loss{left:110px;right:auto;bottom:auto;top:50%;transform:translateY(-50%)}
+.loss .big{font-size:132px;line-height:.95;letter-spacing:-.05em;font-weight:400}
+.loss .cost{font-size:110px;letter-spacing:-.04em;color:#E8836A;margin-top:34px;font-variant-numeric:tabular-nums;font-weight:300}
+.loss .sub{font-size:34px;color:var(--lm);margin-top:10px}
+
+/* paper scenes */
+.paper{background:var(--paper);color:var(--text)}
+.paper::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(10,10,11,.07) 1.2px,transparent 1.4px);background-size:36px 36px}
+.inkbg{background:radial-gradient(120% 80% at 50% 0%,#17181C 0%,#0A0A0B 65%)}
+.inkbg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(241,237,230,.06) 1.2px,transparent 1.4px);background-size:36px 36px}
+.wrapc{position:absolute;inset:0;padding:170px 72px 110px;display:flex;flex-direction:column}
+.f916 .wrapc{padding:260px 72px 200px}
+.f169 .wrapc{padding:120px 110px;flex-direction:row;align-items:center;gap:90px}
+.kick{color:var(--copper);font-size:22px;margin-bottom:22px}
+.h2{font-size:72px;line-height:1.02;letter-spacing:-.04em;font-weight:400}
+.f169 .h2{font-size:78px}
+.col{display:flex;flex-direction:column}
+.f169 .col.text{width:760px;flex:none}
+.f169 .col.vis{flex:1}
+
+/* system: phone + rail */
+.sysvis{margin-top:56px;display:flex;flex-direction:column;gap:34px;flex:1}
+.f169 .sysvis{margin-top:0}
+.phone{background:#fff;border:1px solid var(--line);border-radius:30px;padding:28px;box-shadow:0 40px 70px -40px rgba(10,10,11,.35)}
+.ph-top{display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.av{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--light);display:grid;place-items:center;font-size:22px;font-weight:500}
+.ph-top b{font-size:26px;font-weight:500;display:block}.ph-top span{font-size:20px;color:var(--muted)}
+.ph-top .t{margin-left:auto;font-size:18px;color:var(--muted)}
+.bub{max-width:80%;padding:18px 22px;border-radius:24px;font-size:26px;line-height:1.3;margin-bottom:14px}
+.bub.in{background:var(--paper-2);border-bottom-left-radius:8px}
+.bub.out{background:var(--ink);color:var(--light);margin-left:auto;border-bottom-right-radius:8px}
+.bub.out b{color:var(--hi);font-weight:500}
+.typing{display:flex;gap:8px;margin-left:auto;width:max-content;padding:18px 22px;border-radius:24px;background:var(--ink);margin-bottom:14px}
+.typing i{width:10px;height:10px;border-radius:50%;background:var(--lm)}
+.chip{display:inline-flex;align-items:center;gap:10px;font-size:18px;color:var(--copper);border:1px solid rgba(184,116,63,.4);border-radius:999px;padding:8px 14px;margin-left:auto}
+.chips{display:flex;justify-content:flex-end}
+.rail{position:relative;list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding-top:34px}
+.rail::before{content:"";position:absolute;left:8px;right:8px;top:9px;height:3px;background:rgba(10,10,11,.1);border-radius:3px}
+.rail .fill{position:absolute;left:8px;top:9px;height:3px;background:var(--copper);border-radius:3px;width:0}
+.rail li{position:relative;font-size:17px;color:var(--muted);text-align:left}
+.rail li::before{content:"";position:absolute;left:0;top:-34px;width:21px;height:21px;border-radius:50%;background:var(--paper);border:3px solid rgba(10,10,11,.18);box-sizing:border-box}
+.rail li.on{color:var(--text)}
+.rail li.on::before{background:var(--copper);border-color:var(--copper)}
+.evs{position:relative;height:120px}
+.ev{position:absolute;inset:0;display:flex;align-items:center;gap:24px;padding:22px 26px;border-radius:22px;background:#fff;border:1px solid var(--line);opacity:0}
+.ev .k{flex:none;font-size:16px;color:var(--copper);width:150px}
+.ev b{font-size:28px;font-weight:500;letter-spacing:-.015em;display:block}
+.ev span{font-size:21px;color:var(--muted)}
+.ev .ok{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;background:rgba(184,116,63,.12);display:grid;place-items:center;color:var(--copper);font-size:24px}
+.cap4{font-size:40px;letter-spacing:-.03em;margin-top:auto;padding-top:30px}
+.f169 .cap4{margin-top:40px}
+.cap4 b{font-weight:400;color:var(--copper)}
+
+/* offer */
+.cards{margin-top:60px;display:flex;flex-direction:column;gap:20px}
+.f169 .cards{margin-top:0}
+.card{display:flex;align-items:center;gap:28px;padding:30px 32px;border-radius:24px;border:1px solid rgba(241,237,230,.12);background:rgba(241,237,230,.03)}
+.card .n{font-size:22px;color:var(--lm);width:44px}
+.card b{font-size:36px;font-weight:400;letter-spacing:-.02em;display:block}
+.card span{font-size:22px;color:var(--lm);display:block;margin-top:4px}
+.card.on{border-color:var(--copper);background:rgba(184,116,63,.1)}
+.card.on .n{color:var(--hi)}
+.small{margin-top:34px;font-size:26px;color:var(--lm);line-height:1.4}
+.f169 .small{margin-top:30px}
+
+/* price */
+.pcard{margin-top:60px;background:var(--ink);color:var(--light);border-radius:30px;padding:44px;box-shadow:0 50px 80px -40px rgba(10,10,11,.5)}
+.f169 .pcard{margin-top:0}
+.pk{font-size:18px;color:var(--lm);margin-bottom:12px}
+.pbig{font-size:96px;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;margin-bottom:34px}
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:28px 0;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
+.pmid{font-size:40px;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.pmid small{font-size:24px;color:var(--lm)}
+.pfirst{margin-top:28px;padding:22px 24px;border-radius:18px;background:rgba(184,116,63,.14);border:1px solid rgba(217,162,115,.3);font-size:24px;line-height:1.4}
+.pfirst b{font-weight:500}
+.picks{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.f169 .picks{margin-top:30px}
+.pick{font-size:22px;padding:12px 20px;border-radius:999px;border:1px solid rgba(10,10,11,.2);background:#fff}
+.pick.on{background:var(--ink);color:var(--light);border-color:var(--ink)}
+
+/* end */
+.end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.end .logo{display:flex;align-items:center;gap:22px;font-size:84px;font-weight:600;letter-spacing:-.035em}
+.end .logo .mark{width:84px;height:84px;stroke-width:2.4}
+.end .tag{font-size:44px;color:var(--light);letter-spacing:-.025em;margin-top:30px;max-width:18ch;line-height:1.12;font-weight:400}
+.end .url{margin-top:56px;font-size:38px;padding:24px 40px;border-radius:18px;background:var(--copper);color:#fff;letter-spacing:.02em;text-transform:none;font-weight:500}
+.end .ab{margin-top:40px;font-size:20px;color:var(--lm)}
+.f169 .end .logo{font-size:96px}
+
+
+/* legibility pass: this plays at ~1/3 size in a phone feed */
+.slot{position:relative}.slot .typing{position:absolute;right:0;top:0}
+.kick{font-size:26px}
+.tile b{font-size:36px}.tile span{font-size:27px}
+.bub{font-size:31px}.ph-top b{font-size:30px}.ph-top span{font-size:24px}.ph-top .t{font-size:21px}
+.chip{font-size:21px}
+.rail li{font-size:23px;letter-spacing:-.01em}
+.f169 .rail li{font-size:21px}
+.evs{height:136px}
+.ev b{font-size:33px}.ev span{font-size:25px}.ev .k{font-size:19px;width:170px}
+.card b{font-size:40px}.card span{font-size:26px}.card .n{font-size:24px}
+.small{font-size:30px}
+.pk{font-size:21px}.pick{font-size:26px}.pfirst{font-size:27px}
+.end .ab{font-size:23px}
+.f45 .wrapc{padding-top:150px}
+
+.f916 .wrapc{justify-content:center;padding:200px 72px}
+.f916 .sysvis{flex:none}
+.f916 .cap4{margin-top:30px}
+.f916 .h2{font-size:84px}
+/* preview scrubber (hidden in render) */
+#ctl{position:fixed;left:12px;right:12px;bottom:10px;display:flex;gap:10px;align-items:center;font:12px var(--mono);color:#aaa;z-index:99}
+#ctl input{flex:1}
+.render #ctl{display:none}
+</style>
+</head><body>
+<div id="stage">
+  <canvas id="hero"></canvas>
+  <div class="layer shade" id="shade"></div>
+  <div class="brandbug" id="bug"><svg class="mark" viewBox="0 0 32 32"><path d="M10 25 L15 7 M17 7 L22 25"/></svg><span>Service Road</span></div>
+
+  <!-- 1 hook -->
+  <div class="hook" id="hook">
+    <h1 class="h1"><span class="ln"><span>Every job starts</span></span><span class="ln"><span>as a call or a text.</span></span></h1>
+  </div>
+  <div class="hook" id="mess"><p class="t2">Then it lives in someone’s head, a whiteboard and <b>three group chats.</b></p></div>
+  <div class="pains" id="pains">
+    <div class="tile red"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/><path d="M16 3l5 5M21 3l-5 5"/></svg></div><div><b>Missed call · Mike Russo</b><span>6:42 pm · crew on site</span></div><i class="q">?</i></div>
+    <div class="tile"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M7 21l3-4M17 21l-3-4M7 9h6M7 12h9"/></svg></div><div><b>“Ridgeline 20yd Tue??”</b><span>on the yard whiteboard</span></div><i class="q">?</i></div>
+    <div class="tile"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/></svg></div><div><b>“who’s got this one?”</b><span>Crew chat · 3 unread</span></div><i class="q">?</i></div>
+  </div>
+  <div class="loss" id="loss"><p class="big">No reply.<br>No job.</p><p class="cost">−$<span id="lost">0</span></p><p class="sub">One bin, gone to the next yard.</p></div>
+
+  <!-- 2 system -->
+  <section class="layer paper" id="sys"><div class="wrapc">
+    <div class="col text">
+      <p class="kick mono">Service Road</p>
+      <h2 class="h2"><span class="ln"><span>We build the system</span></span><span class="ln"><span>that carries the job.</span></span></h2>
+      <p class="cap4" id="cap4">From the first call<br>to the <b>final invoice.</b></p>
+    </div>
+    <div class="col vis sysvis">
+      <div class="phone" id="phone">
+        <div class="ph-top"><div class="av">MR</div><div><b>Mike Russo</b><span>Ridgeline Builders</span></div><span class="t mono">6:42 pm</span></div>
+        <div class="bub in" id="b1">20 yd bin at Eastgate tmrw am. Gate 4471</div>
+        <div class="slot"><div class="typing" id="typ"><i></i><i></i><i></i></div>
+        <div class="bub out" id="b2"><b>Booked ✓</b> 20-yd roll-off, Tue 7–9 am, Eastgate lot 14.</div></div>
+        <div class="chips"><span class="chip mono" id="chip">Replied in 4 s</span></div>
+      </div>
+      <ol class="rail" id="rail"><span class="fill" id="fill"></span><li>Received</li><li>Booked</li><li>Dispatched</li><li>On site</li><li>Invoiced</li><li>Paid</li></ol>
+      <div class="evs">
+        <div class="ev"><span class="k mono">Dispatched</span><div><b>Run sent to 8 drivers</b><span>8 of 8 confirmed</span></div><i class="ok">✓</i></div>
+        <div class="ev"><span class="k mono">On site</span><div><b>Photo · signature · GPS</b><span>Dropped 7:42 am, lot 14</span></div><i class="ok">✓</i></div>
+        <div class="ev"><span class="k mono">Invoiced</span><div><b>INV-4471 · $504.00</b><span>Synced to QuickBooks</span></div><i class="ok">✓</i></div>
+        <div class="ev"><span class="k mono">Paid</span><div><b>$504.00 received</b><span>Nobody typed it twice</span></div><i class="ok">✓</i></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- 3 offer -->
+  <section class="layer inkbg" id="offer"><div class="wrapc">
+    <div class="col text">
+      <h2 class="h2"><span class="ln"><span>Fix one thing</span></span><span class="ln"><span>this month.</span></span></h2>
+      <h2 class="h2" style="color:var(--hi);margin-top:14px"><span class="ln"><span>Connect the rest</span></span><span class="ln"><span>when you’re ready.</span></span></h2>
+      <p class="small" id="small">Keep the tools that already work.<br>You own everything we build.</p>
+    </div>
+    <div class="col vis cards" id="cards">
+      <div class="card"><span class="n mono">01</span><div><b>Fix the one thing</b><span>Missed calls, quotes, dispatch</span></div></div>
+      <div class="card"><span class="n mono">02</span><div><b>Make your tools talk</b><span>QuickBooks, Jobber, your phones</span></div></div>
+      <div class="card"><span class="n mono">03</span><div><b>Run it as one system</b><span>Every yard, unit and crew</span></div></div>
+    </div>
+  </div></section>
+
+  <!-- 4 price -->
+  <section class="layer paper" id="price"><div class="wrapc">
+    <div class="col text">
+      <p class="kick mono">serviceroad.ca/quote</p>
+      <h2 class="h2"><span class="ln"><span>See your price</span></span><span class="ln"><span>in a minute.</span></span></h2>
+      <div class="picks" id="picks"><span class="pick">Website</span><span class="pick">AI intake</span><span class="pick">Quoting</span><span class="pick">Dispatch</span><span class="pick">Job proof</span></div>
+    </div>
+    <div class="col vis">
+      <div class="pcard" id="pcard">
+        <p class="pk mono">One-time build</p>
+        <p class="pbig">$<span id="p1">0</span>–<span id="p2">0</span></p>
+        <div class="prow"><div><p class="pk mono">Monthly</p><p class="pmid">$<span id="p3">0</span><small>/mo</small></p></div><div><p class="pk mono">Live in</p><p class="pmid"><span id="p4">0</span><small> weeks</small></p></div></div>
+        <p class="pfirst"><b>Start with a two-week proof</b> on your real jobs. No email needed to see a price.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- 5 end -->
+  <section class="layer end" id="end">
+    <div class="logo" id="elogo"><svg class="mark" viewBox="0 0 32 32"><path d="M10 25 L15 7 M17 7 L22 25"/></svg><span>Service Road</span></div>
+    <p class="tag" id="etag">From the first call to the final invoice.</p>
+    <p class="url" id="eurl">serviceroad.ca/quote</p>
+    <p class="ab mono" id="eab">Built in Alberta · Rental · Hauling · Oilfield · Trades</p>
+  </section>
+</div>
+<div id="ctl"><button id="play">Play</button><input id="scrub" type="range" min="0" max="31" step="0.0333" value="0"><span id="tt">0.00</span></div>
+
+<script src="../assets/vendor/gsap-3.12.5.min.js"></script>
+<script>
+const Q = new URLSearchParams(location.search);
+const FMT = Q.get('f') || '45';            // 45 | 916 | 169
+const DUR = 31;
+const stage = document.getElementById('stage');
+stage.className = 'f' + FMT;
+if (Q.has('render')) document.documentElement.classList.add('render');
+const W = stage.offsetWidth, H = stage.offsetHeight;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* fit to window for preview */
+function fit() { if (Q.has('render')) return; const k = Math.min(innerWidth / W, (innerHeight - 40) / H); stage.style.transform = `scale(${k})`; }
+fit(); addEventListener('resize', fit);
+
+/* ---------- hero frames ---------- */
+const canvas = $('#hero'), ctx = canvas.getContext('2d');
+canvas.width = W; canvas.height = H;
+const DIR = FMT === '169' ? 'd' : 'm', N = 400;
+const imgs = [];
+function img(n) {
+  n = Math.max(1, Math.min(N, Math.round(n)));
+  if (!imgs[n]) { const im = new Image(); im.src = `../assets/hero/${DIR}/${String(n).padStart(4, '0')}.webp`; imgs[n] = im; }
+  return imgs[n];
+}
+const hero = { f: 1, a: 1 };
+async function drawHero() {
+  if (hero.a <= 0) { ctx.clearRect(0, 0, W, H); return; }
+  const im = img(hero.f);
+  if (!im.complete || !im.naturalWidth) { try { await im.decode(); } catch {} }
+  const k = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+  ctx.globalAlpha = 1; ctx.fillStyle = '#0A0A0B'; ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = hero.a; ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); ctx.globalAlpha = 1;
+}
+
+/* ---------- timeline ---------- */
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out', duration: .9 } });
+const lines = sel => $$(sel + ' .ln>span');
+const wipeIn = (el, at) => tl.fromTo(el, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .8, ease: 'power3.inOut' }, at);
+const count = (el, to, at, dur = 1.1, fmt = v => Math.round(v).toLocaleString('en-CA')) => {
+  const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: to, duration: dur, ease: 'power2.out', onUpdate: () => { $(el).textContent = fmt(o.v); }, immediateRender: false }, at);
+};
+
+gsap.set(['#mess', '#pains .tile', '#loss', '#sys', '#offer', '#price', '#end'], { autoAlpha: 0 });
+gsap.set(['#sys', '#offer', '#price'], { autoAlpha: 1, clipPath: 'inset(100% 0 0 0)' });
+gsap.set('.ln>span', { yPercent: 110 });
+gsap.set(['#phone', '#rail', '#cap4', '#b1', '#b2', '#typ', '#chip', '.ev', '#cards .card', '#small', '#picks .pick', '#pcard', '#elogo', '#etag', '#eurl', '#eab', '.kick'], { autoAlpha: 0 });
+
+/* hero frames drift through the opening */
+tl.fromTo(hero, { f: 1 }, { f: 210, duration: 10, ease: 'none' }, 0);
+
+/* 1 · hook */
+tl.to(lines('#hook'), { yPercent: 0, stagger: .14, duration: 1 }, .35);
+tl.to('#hook', { autoAlpha: 0, y: -40, duration: .5, ease: 'power2.in' }, 3.1);
+tl.fromTo('#mess', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0 }, 3.45);
+tl.fromTo('#pains .tile', { autoAlpha: 0, y: 50, scale: .94 }, { autoAlpha: 1, y: 0, scale: 1, stagger: .32 }, 3.8);
+tl.to('#pains .q', { opacity: 1, stagger: .12, duration: .4 }, 5.6);
+tl.to('#pains .tile', { opacity: .28, filter: 'grayscale(1)', duration: .6, ease: 'power2.out' }, 6.6);
+tl.to('#mess', { autoAlpha: 0, y: -30, duration: .45, ease: 'power2.in' }, 6.7);
+tl.to('#pains', { autoAlpha: 0, duration: .5 }, 7.2);
+tl.fromTo('#loss', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0 }, 7.35);
+count('#lost', 480, 7.7, 1);
+tl.to(hero, { a: .35, duration: 1.2, ease: 'power2.out' }, 7.3);
+
+/* 2 · the system */
+wipeIn('#sys', 9.7);
+tl.set(hero, { a: 0 }, 10.5);
+tl.set('#loss', { autoAlpha: 0 }, 10.5);
+tl.to('#sys .kick', { autoAlpha: 1, duration: .5 }, 10.2);
+tl.to(lines('#sys'), { yPercent: 0, stagger: .12 }, 10.25);
+tl.fromTo('#phone', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0 }, 10.8);
+tl.fromTo('#rail', { autoAlpha: 0 }, { autoAlpha: 1, duration: .6 }, 11.0);
+const rail = $$('#rail li');
+const railT = [];
+const railOn = (i, at) => { railT[i] = at; tl.to('#fill', { width: `calc(${(i / 5) * 100}% - ${i === 5 ? 16 : 0}px)`, duration: .5, ease: 'power2.inOut' }, at - .1); };
+tl.fromTo('#b1', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .6 }, 11.4); railOn(0, 11.5);
+tl.fromTo('#typ', { autoAlpha: 0 }, { autoAlpha: 1, duration: .25 }, 12.0);
+tl.to('#typ i', { y: -6, duration: .25, stagger: .1, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 12.0);
+tl.to('#typ', { autoAlpha: 0, duration: .15 }, 12.7);
+tl.fromTo('#b2', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .6 }, 12.85); railOn(1, 12.9);
+tl.fromTo('#chip', { autoAlpha: 0, x: 20 }, { autoAlpha: 1, x: 0, duration: .5 }, 13.2);
+const evs = $$('.ev');
+[13.9, 14.85, 15.8, 16.75].forEach((at, i) => {
+  railOn(i + 2, at);
+  tl.fromTo(evs[i], { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: .55 }, at);
+  if (i < 3) tl.to(evs[i], { autoAlpha: 0, y: -24, duration: .35, ease: 'power2.in' }, at + .78);
+});
+tl.fromTo('#cap4', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0 }, 17.2);
+
+/* 3 · offer */
+wipeIn('#offer', 18.9);
+tl.set('#sys', { autoAlpha: 0 }, 19.8);
+tl.to(lines('#offer h2:first-child'), { yPercent: 0, stagger: .12 }, 19.4);
+tl.to(lines('#offer h2:nth-child(2)'), { yPercent: 0, stagger: .12 }, 20.1);
+tl.fromTo('#cards .card', { autoAlpha: 0, x: 50 }, { autoAlpha: 1, x: 0, stagger: .2 }, 20.7);
+const cards = $$('#cards .card');
+tl.fromTo('#small', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0 }, 22.6);
+
+/* 4 · price */
+wipeIn('#price', 24.1);
+tl.set('#offer', { autoAlpha: 0 }, 25.0);
+tl.to('#price .kick', { autoAlpha: 1, duration: .5 }, 24.6);
+tl.to(lines('#price'), { yPercent: 0, stagger: .12 }, 24.6);
+tl.fromTo('#picks .pick', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, stagger: .07, duration: .5 }, 25.0);
+const picks = $$('#picks .pick');
+tl.fromTo('#pcard', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0 }, 25.2);
+count('#p1', 11500, 25.5); count('#p2', 24000, 25.5); count('#p3', 700, 25.6, 1.1, v => `${Math.round(v * 3 / 7)}–${Math.round(v)}`); count('#p4', 12, 25.7, .9, v => `${Math.round(v * 7 / 12)}–${Math.round(v)}`);
+
+/* 5 · end */
+tl.set(hero, { f: 330, a: 0 }, 27.4);
+tl.to('#price', { autoAlpha: 0, duration: .6, ease: 'power2.inOut' }, 27.5);
+tl.to(hero, { a: .42, duration: 1, ease: 'power2.out' }, 27.5);
+tl.fromTo(hero, { f: 330 }, { f: 400, duration: 3.5, ease: 'none', immediateRender: false }, 27.5);
+tl.to('#bug', { autoAlpha: 0, duration: .4 }, 27.5);
+tl.set('#end', { autoAlpha: 1 }, 27.6);
+tl.fromTo('#elogo', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0 }, 27.9);
+tl.fromTo('#etag', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0 }, 28.3);
+tl.fromTo('#eurl', { autoAlpha: 0, y: 24, scale: .96 }, { autoAlpha: 1, y: 0, scale: 1 }, 28.8);
+tl.fromTo('#eab', { autoAlpha: 0 }, { autoAlpha: 1, duration: .8 }, 29.3);
+tl.to({}, { duration: .01 }, DUR);
+
+/* ---------- seek API for the renderer ---------- */
+window.DUR = DUR; window.FPS = 30;
+/* on/off states come straight from the clock, so any frame renders the same way */
+const CARD_T = [21.7, 22.25, 22.8];
+function states(t) {
+  stage.classList.toggle('on-paper', (t >= 10.1 && t < 19.3) || (t >= 24.5 && t < 27.5));
+  rail.forEach((li, i) => li.classList.toggle('on', t >= railT[i]));
+  cards.forEach((c, i) => c.classList.toggle('on', t >= CARD_T[i] && (i === 2 || t < CARD_T[i + 1])));
+  picks[0].classList.toggle('on', t >= 25.5); picks[2].classList.toggle('on', t >= 25.75);
+}
+window.seek = async t => { tl.seek(t, false); states(t); await drawHero(); };
+window.ready = (async () => {
+  await document.fonts.ready;
+  const pre = []; for (let n = 1; n <= 210; n += 1) pre.push(img(n)); for (let n = 330; n <= 400; n++) pre.push(img(n));
+  await Promise.all(pre.map(i => i.decode().catch(() => {})));
+  await window.seek(0); return true;
+})();
+
+/* preview controls */
+const sc = $('#scrub'), tt = $('#tt'); let playing = false, t0 = 0, tStart = 0;
+sc.oninput = () => { playing = false; seek(+sc.value); tt.textContent = (+sc.value).toFixed(2); };
+$('#play').onclick = () => { playing = !playing; tStart = performance.now(); t0 = +sc.value >= DUR - .05 ? 0 : +sc.value; if (playing) loop(); };
+function loop() { if (!playing) return; const t = t0 + (performance.now() - tStart) / 1000; if (t > DUR) { playing = false; return; } sc.value = t; tt.textContent = t.toFixed(2); seek(t).then(() => requestAnimationFrame(loop)); }
+if (Q.has('t')) ready.then(() => { sc.value = +Q.get('t'); seek(+Q.get('t')); });
+</script>
+</body></html>

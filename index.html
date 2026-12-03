@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oilfield Dispatch &amp; Field Ticket Software, Northern Alberta | Service Road</title>
+<meta name="description" content="Service Road runs an oilfield service company's day on one board: the wire, the trucks, the lease, the check-in and the invoice. Built in Northern Alberta.">
+<meta name="theme-color" content="#0F131A">
+<link rel="canonical" href="https://serviceroad.ca/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Cg transform='translate(5 5) scale(.84375)'%3E%3Cpath d='M32 2.5C32 2.5 10.5 29.5 10.5 42.2 10.5 54 20.1 62.5 32 62.5S53.5 54 53.5 42.2C53.5 29.5 32 2.5 32 2.5Z' fill='%23B8743F'/%3E%3Crect x='28.6' y='15.5' width='6.8' height='4.4' rx='.8' fill='%230A0A0B'/%3E%3Cg fill='none' stroke='%230A0A0B' stroke-linecap='round'%3E%3Cpath d='M22.6 66 30.4 19.6M41.4 66 33.6 19.6' stroke-width='4.4'/%3E%3Cpath d='M27.6 38.4H36.4' stroke-width='3.4'/%3E%3Cpath d='M32 50V54M32 58.5V66' stroke-width='3.4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:title" content="Dispatch runs on the phone your crew already carries | Service Road">
+<meta property="og:description" content="From a 4:00 AM call on the wire to a verified field ticket: one board for the yard, the lease and the invoice. Built in Northern Alberta.">
+<meta property="og:image" content="https://serviceroad.ca/assets/morning/home-1600.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Service Road","description":"Service Road Ops: dispatch, field tickets, safety, timesheets and finance in one operations app for oilfield service companies.","url":"https://serviceroad.ca/","telephone":"+1-780-402-0959","address":{"@type":"PostalAddress","addressRegion":"AB","addressCountry":"CA"},"areaServed":["Northern Alberta","Peace Country"]}</script>
+<script>try{var t=localStorage.getItem("sr-theme");if(t==="paper"||t==="night")document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]rm=1/.test(location.search))document.documentElement.classList.add("rm")</script>
+<link rel="stylesheet" href="assets/sr-tokens.css?v=1">
+<link rel="stylesheet" href="home/v9.css?v=12">
+<link rel="preload" as="image" href="assets/v9/hero/d/0001.webp" media="(min-width:701px)">
+<link rel="preload" as="image" href="assets/v9/hero/m/0001.webp" media="(max-width:700px)">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Service Road home">
+    <svg viewBox="0 0 64 64" aria-hidden="true" class="srmark"><defs><mask id="srm1" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path d="M32 2.5C32 2.5 10.5 29.5 10.5 42.2 10.5 54 20.1 62.5 32 62.5S53.5 54 53.5 42.2C53.5 29.5 32 2.5 32 2.5Z" fill="#fff"/><path d="M32 12.6V16" stroke="#000" stroke-width="1.1" stroke-linecap="round"/><rect x="28.9" y="15.6" width="6.2" height="2.8" rx=".5" fill="#000"/><g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 66 30.4 18M43.5 66 33.6 18" stroke-width="2.5"/><path d="M28.13 29H35.87M25.86 40H38.14" stroke-width="1.3"/><path d="M30.4 18 35.87 29M33.6 18 28.13 29M28.13 29 38.14 40M35.87 29 25.86 40" stroke-width=".95"/><path d="M23.4 48.4H40.6" stroke-width="1.9"/><path d="M32 52V53.6" stroke-width="1.2"/><path d="M32 56.6V58.9" stroke-width="1.5"/><path d="M32 62V66" stroke-width="1.9"/></g></mask></defs><rect width="64" height="64" fill="currentColor" mask="url(#srm1)"/></svg>
+    <span>Service Road</span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#board">Board</a>
+    <a href="#field">Field</a>
+    <a href="#crew">Crew</a>
+    <a href="#ledger">Ledger</a>
+  </nav>
+  <div class="rocker" role="group" aria-label="Display mode">
+    <button type="button" data-set-theme="night" aria-pressed="true">Night</button>
+    <button type="button" data-set-theme="paper" aria-pressed="false">Paper</button>
+  </div>
+  <a class="nav-cta" href="https://demo.serviceroad.ca/try" rel="noopener">Try the demo</a>
+</header>
+
+<main id="main">
+
+<!-- 1 · HERO: one rendered move, scrubbed by scroll -->
+<section class="hero" id="top" aria-labelledby="heroH" data-base="assets/v9/hero" data-d="300" data-m="200" data-nodes-d="assets/v9/hero-nodes-d.json" data-nodes-m="assets/v9/hero-nodes-m.json">
+  <div class="hero-pin">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <picture class="hero-still"><source media="(max-width:700px)" srcset="assets/v9/hero/m/0200.webp"><img src="assets/v9/hero/d/0300.webp" alt="A Service Road truck leaving the yard at dusk, then the yard and its roads drawn as a copper network" decoding="async"></picture>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-copy wrap">
+      <p class="kicker mono">04:00 · Northern Alberta · Northbound Field Services</p>
+      <h1 id="heroH" class="hero-h" data-words>Dispatch runs on the phone your crew already carries.</h1>
+    </div>
+    <div class="hero-copy hero-copy-2 wrap" aria-hidden="true">
+      <p class="hero-h2" data-words>One board for the yard, the lease and the invoice.</p>
+    </div>
+    <div class="labels" aria-hidden="true">
+      <span class="lbl" data-node="0"><i></i><b class="mono">HV-204 · J-24228 · En route</b></span>
+      <span class="lbl" data-node="1"><i></i><b class="mono">Northbound yard · gate</b></span>
+    </div>
+    <p class="cue mono" aria-hidden="true"><span></span>Scroll to follow J-24228</p>
+  </div>
+</section>
+<p class="sr-only">No radio tag, no lost texts, no sticky notes. A call-out goes on the board, and the truck it's assigned to sees it on the driver's phone.</p>
+
+<!-- 2 · THE BOARD: the real Ops screen -->
+<section class="sec paper notch" id="board" aria-labelledby="boardH">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker mono">The board</p>
+      <h2 id="boardH">One flat plane from the yard to the invoice.</h2>
+      <p class="lead">Every unit, every hour, every job waiting for a truck. A truck swap shouldn't take a phone tree and a whiteboard.</p>
+    </div>
+  </div>
+  <figure class="shot shot-xl wrap-wide" data-reveal>
+    <div class="shot-pan" tabindex="0" aria-label="The Ops board. On a phone, swipe sideways to see all of it."><div class="shot-in">
+    <img src="assets/v9/screens/board-1440.webp" srcset="assets/v9/screens/board-1440.webp 1440w, assets/v9/screens/board-2880.webp 2880w" sizes="(min-width:1400px) 1320px, 94vw" width="2880" height="1800" alt="The Service Road Ops board for Northbound Field Services: jobs waiting for a truck on the left, every unit's day on a timeline, and units in the shop marked" loading="lazy" decoding="async">
+    <div class="markers" aria-hidden="true"><i style="--x:18.4%;--y:24%">1</i><i style="--x:66%;--y:17.5%">2</i><i style="--x:51.5%;--y:73%">3</i></div>
+    </div></div>
+    <ol class="legend">
+      <li><b class="mono">1</b><span>J-24228 waits for a truck. Suggest one or place it.</span></li>
+      <li><b class="mono">2</b><span>Every unit's day on one timeline, with now marked.</span></li>
+      <li><b class="mono">3</b><span>Units in the shop stay on the board, with the reason.</span></li>
+    </ol>
+    <figcaption class="mono">Service Road Ops · demo data<span class="pan-hint"> · swipe to see the whole board</span></figcaption>
+  </figure>
+  <div class="wrap cards">
+    <article class="card" data-reveal>
+      <p class="mono idx">01 · Field tickets</p>
+      <h3>Signed on the lease.</h3>
+      <p>Filled in on the phone with the customer's signature, photos, GPS and time.</p>
+      <div class="card-shot"><img src="assets/v9/screens/tickets-1440.webp" width="1440" height="900" alt="Field tickets list with tickets needing review, ready to invoice and waiting on the customer" loading="lazy" decoding="async"></div>
+    </article>
+    <article class="card" data-reveal>
+      <p class="mono idx">02 · Rate check</p>
+      <h3>Checked before it's invoiced.</h3>
+      <p>Each ticket is checked against the customer's rate sheet. Differences are flagged for a person.</p>
+      <div class="card-shot"><img src="assets/v9/screens/ratecheck-1440.webp" width="1440" height="900" alt="A field ticket flagged: vac truck billed at 180 dollars an hour instead of the price book's 165" loading="lazy" decoding="async"></div>
+    </article>
+    <article class="card" data-reveal>
+      <p class="mono idx">03 · Profit by truck</p>
+      <h3>Which trucks make money.</h3>
+      <p>Revenue, labour, fuel and ownership per unit, from the day's own records.</p>
+      <div class="card-shot"><img src="assets/v9/screens/profit-1440.webp" width="1440" height="900" alt="Profit by truck for the last 30 days, worst first" loading="lazy" decoding="async"></div>
+    </article>
+  </div>
+</section>
+
+<!-- 3 · THE FIELD -->
+<section class="sec dark notch" id="field" aria-labelledby="fieldH">
+  <div class="wrap split">
+    <div class="sec-head">
+      <p class="kicker mono">In the field</p>
+      <h2 id="fieldH">Built for −30°C gloves and snow glare.</h2>
+      <p class="lead">Every facility opens with its LSD, GPS, lease-road directions and site contact. Switch from Night Shift to Paper in one tap when the sun is on the snow.</p>
+    </div>
+    <figure class="media loop" data-reveal>
+      <video class="v" playsinline muted loop preload="none" poster="assets/v9/loops/idleloop.webp" aria-label="A Service Road truck idling on the service road at dusk">
+        <source src="assets/v9/loops/idleloop.webm" type="video/webm"><source src="assets/v9/loops/idleloop.mp4" type="video/mp4">
+      </video>
+      <div class="phone-clip">
+        <video class="v" playsinline muted loop preload="none" poster="assets/v9/crew/04-map-trip.webp" aria-label="The iPhone app's facility map, searching by LSD around the job">
+          <source src="assets/v9/crew/04-map-trip.webm" type="video/webm"><source src="assets/v9/crew/04-map-trip.mp4" type="video/mp4">
+        </video>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 4 · THE CREW -->
+<section class="sec paper notch" id="crew" aria-labelledby="crewH">
+  <div class="wrap split rev">
+    <div class="sec-head">
+      <p class="kicker mono">The crew</p>
+      <h2 id="crewH">Accepted on the phone. Seen on the board.</h2>
+      <p class="lead">The driver sees what's going out, accepts it, and starts the day. Their taps draft the timesheet. Location is taken only when they tap, never in the background.</p>
+      <p class="honest"><span class="tag mono">Coming</span> Lock Screen Live Activity and push alerts. Text-message fallback isn't offered yet.</p>
+    </div>
+    <div class="phones" data-reveal>
+      <div class="phone-clip"><video class="v" playsinline muted loop preload="none" poster="assets/v9/crew/02-job-load.webp" aria-label="Job J-24228 for Coldwater Ridge Energy on the iPhone app, with trucks, crew and load">
+        <source src="assets/v9/crew/02-job-load.webm" type="video/webm"><source src="assets/v9/crew/02-job-load.mp4" type="video/mp4"></video></div>
+      <div class="phone-clip lift"><video class="v" playsinline muted loop preload="none" poster="assets/v9/crew/03-crew-accept.webp" aria-label="A driver accepting jobs and starting the day on the iPhone app">
+        <source src="assets/v9/crew/03-crew-accept.webm" type="video/webm"><source src="assets/v9/crew/03-crew-accept.mp4" type="video/mp4"></video></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · THE LEDGER -->
+<section class="sec dark notch" id="ledger" aria-labelledby="ledgerH">
+  <div class="wrap split">
+    <div class="sec-head">
+      <p class="kicker mono">The ledger</p>
+      <h2 id="ledgerH">Every hour on lease, accounted for.</h2>
+      <p class="lead">Utilization, standby and margin per unit, from the day's own records. Run your own numbers on what goes unbilled today.</p>
+    </div>
+    <form class="calc" id="calc" novalidate>
+        <p class="col-h">What unbilled standby costs you</p>
+        <label>Trucks<input name="units" type="number" inputmode="numeric" min="0" max="999" value="25"></label>
+        <label>Unbilled standby, hours per truck per week<input name="hours" type="number" inputmode="decimal" min="0" max="80" step="0.5" value="2"></label>
+        <label>Standby rate, $ per hour<input name="rate" type="number" inputmode="numeric" min="0" max="2000" value="185"></label>
+        <label>Working weeks per year<input name="weeks" type="number" inputmode="numeric" min="0" max="52" value="48"></label>
+        <button type="submit" class="btn">Calculate recovered margin</button>
+        <div class="calc-out" aria-live="polite"><span class="mono muted">Left on lease each year</span><output class="odo-n mono" id="leakOut">$444,000</output></div>
+        <p class="fine">Your numbers, multiplied. It's what goes unbilled today, not a promise of what you'll recover.</p>
+      </form>
+  </div>
+</section>
+
+<!-- BEAT 6 · LAUNCH -->
+<section class="sec paper b-launch" id="launch" aria-labelledby="launchH">
+  <div class="wrap">
+    <div class="launch-top">
+      <p class="kicker">Web · iPhone · Built in Northern Alberta</p>
+      <h2 id="launchH">Put your fleet on the board.</h2>
+      <p class="sub">Click through the live demo as a dispatcher, a driver or the owner. Northbound Field Services is a made-up company running the real app. Nothing you do there is saved.</p>
+      <div class="ctas">
+        <a class="btn primary" href="https://demo.serviceroad.ca/try" rel="noopener">Launch live demo (/try)</a>
+        <a class="btn ghost" href="#contact">Book fleet walkthrough</a>
+      </div>
+      <ul class="facts">
+        <li><b>Stored in Canada</b><span>Azure Canada Central, your own database, 35 days of restore points.</span></li>
+        <li><b>Each role sees its own</b><span>Drivers don't see pay rates. Enforced on the server.</span></li>
+        <li><b>A person confirms</b><span>Money, crews and anything sent to a customer wait for a person.</span></li>
+        <li><b>Ops is priced per user</b><span>The Ops app is billed per person who uses it. Websites, ads and custom builds are separate projects, quoted on their own: <a href="quote/">estimate those</a>.</span></li>
+      </ul>
+    </div>
+    <div class="contact" id="contact">
+      <div>
+        <h3>Book a 20-minute walkthrough</h3>
+        <p class="sub">Tell us how you run today. We'll reply the same business day with a time to walk through it on your own jobs, crews and rates.</p>
+        <p class="callrow"><a href="tel:+17804020959" class="mono">Call 780-402-0959</a></p>
+      </div>
+      <form class="cform" id="cform">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Company<input name="company" autocomplete="organization"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Phone <em>optional</em><input name="phone" type="tel" autocomplete="tel"></label>
+        <label class="full">How many people would use Ops?<input name="users" inputmode="numeric" autocomplete="off"></label>
+        <label class="cf-hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="full">What's costing you the most?
+          <select name="pain">
+            <option>Tickets riding in trucks, billed late or wrong</option>
+            <option>The schedule lives in one person's head</option>
+            <option>I don't know which trucks make money</option>
+            <option>Safety paperwork and check-ins</option>
+            <option>Timesheets and payroll every Friday</option>
+            <option>Finding out about problems days later</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <button class="btn primary full" type="submit">Book my walkthrough</button>
+        <p class="cform-note full">Used only to reply to you. Never shared or added to a list.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><svg viewBox="0 0 64 64" aria-hidden="true" class="srmark"><defs><mask id="srm2" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path d="M32 2.5C32 2.5 10.5 29.5 10.5 42.2 10.5 54 20.1 62.5 32 62.5S53.5 54 53.5 42.2C53.5 29.5 32 2.5 32 2.5Z" fill="#fff"/><path d="M32 12.6V16" stroke="#000" stroke-width="1.1" stroke-linecap="round"/><rect x="28.9" y="15.6" width="6.2" height="2.8" rx=".5" fill="#000"/><g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 66 30.4 18M43.5 66 33.6 18" stroke-width="2.5"/><path d="M28.13 29H35.87M25.86 40H38.14" stroke-width="1.3"/><path d="M30.4 18 35.87 29M33.6 18 28.13 29M28.13 29 38.14 40M35.87 29 25.86 40" stroke-width=".95"/><path d="M23.4 48.4H40.6" stroke-width="1.9"/><path d="M32 52V53.6" stroke-width="1.2"/><path d="M32 56.6V58.9" stroke-width="1.5"/><path d="M32 62V66" stroke-width="1.9"/></g></mask></defs><rect width="64" height="64" fill="currentColor" mask="url(#srm2)"/></svg><span>Service Road</span></div>
+    <nav aria-label="More"><a href="operations/">Operations, in depth</a><a href="industries/oilfield-and-energy-services/">Oilfield &amp; energy services</a><a href="ai/">How we use AI</a><a href="faq/">Questions</a><a href="download/">Desktop app</a><a href="privacy/">Privacy</a></nav>
+    <p class="mono muted">© 2026 Service Road · Northern Alberta · 780-402-0959</p>
+  </div>
+</footer>
+
+<script src="assets/vendor/lenis-1.1.13.min.js"></script>
+<script type="module" src="home/v9.js?v=8"></script>
+</body>
+</html>
